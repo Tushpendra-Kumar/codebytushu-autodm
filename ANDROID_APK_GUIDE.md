@@ -13,9 +13,10 @@ Is setup se aapko Chrome/browser kholne ki zaroorat nahi padegi — aapke phone 
    - Value: `https://codebytushu.vercel.app/tracker`
 2. Ab jab bhi aap naya version tag push karenge (ya GitHub Actions tab se manually **Run workflow** dabayenge):
    ```bash
-   git tag v2.1.0
-   git push origin v2.1.0
+   git tag v0.1
+   git push origin v0.1
    ```
+   *(Version progression: `v0.1` → `v0.2` → ... → `v0.20` → `v1.0`)*
    GitHub Actions automatically **`CodeByTushu-Admin.apk`** build karke **GitHub Releases** mein upload kar dega!
 3. Pehli baar `CodeByTushu-Admin.apk` phone mein install kar lein.
 

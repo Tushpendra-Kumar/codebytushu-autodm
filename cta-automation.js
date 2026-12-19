@@ -1458,7 +1458,7 @@ function compareSemver(a, b) {
  * Check GitHub Releases (or raw version.json) for OTA App/APK updates
  */
 async function checkGithubOtaUpdate(repoOverride = '') {
-  let localVer = { version: '2.1.0', build: 210, notes: '' };
+  let localVer = { version: '0.1', build: 1, notes: '' };
   try {
     const vPath = path.join(ROOT_DIR, 'version.json');
     if (fs.existsSync(vPath)) {

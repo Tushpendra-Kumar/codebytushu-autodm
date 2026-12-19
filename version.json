@@ -1,6 +1,6 @@
 {
-  "version": "2.1.0",
-  "build": 210,
+  "version": "0.1",
+  "build": 1,
   "channel": "production",
-  "notes": "Apple Liquid Glass B&W Admin Panel, Google Drive Auto-PDF & 24/7 Meta AutoDM"
+  "notes": "Initial Release v0.1 — Apple Liquid Glass B&W Admin Panel, Google Drive Auto-PDF & 24/7 Meta AutoDM"
 }
