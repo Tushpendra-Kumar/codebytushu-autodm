@@ -1,0 +1,333 @@
+{
+  "curriculumTitle": "CodeByTushu Web Development & Programming Master Guide",
+  "author": "CodeByTushu",
+  "instagram": "@codebytushu",
+  "youtube": "https://youtube.com/@codebytushu",
+  "sections": [
+    {
+      "module": "HTML5 Fundamentals",
+      "topics": [
+        "What is HTML5 and how it works in the browser?",
+        "Semantic HTML elements (header, nav, main, section, article, aside, footer)",
+        "Difference between <div> and <section> / <article>",
+        "Forms & Input Types (text, email, password, date, range, file)",
+        "Form Validation attributes (required, pattern, min, max, maxlength)",
+        "Meta tags, Viewport configuration & Mobile responsiveness",
+        "SEO basics in HTML (title, description, canonical, robots)",
+        "Open Graph (OG) & Twitter card meta tags for social media sharing",
+        "Web Accessibility (a11y), ARIA attributes & Screen readers",
+        "Inline vs Block vs Inline-Block elements",
+        "Multimedia elements: <audio>, <video>, and <picture>",
+        "HTML5 Canvas API vs SVG (vector graphics)",
+        "Web Storage: localStorage vs sessionStorage vs Cookies vs IndexedDB",
+        "Script loading strategies: async vs defer vs standard",
+        "Web Performance: Resource Hints (preload, prefetch, preconnect, dns-prefetch)"
+      ]
+    },
+    {
+      "module": "CSS3 & Modern Layouts",
+      "topics": [
+        "CSS Box Model: Margin, Border, Padding, and Content",
+        "Box-sizing: content-box vs border-box",
+        "CSS Specificity, Inheritance, and the Cascade Algorithm",
+        "CSS Selectors: Descendant, Child, Sibling, Pseudo-classes & Pseudo-elements",
+        "Flexbox Fundamentals: display: flex, flex-direction, justify-content, align-items",
+        "Flexbox Advanced: flex-grow, flex-shrink, flex-basis, order",
+        "CSS Grid: grid-template-columns, grid-template-rows, fractional units (fr)",
+        "CSS Grid Alignment: gap, place-items, place-content, auto-fit vs auto-fill",
+        "CSS Positioning: static, relative, absolute, fixed, and sticky",
+        "Modern Centering: place-items: center vs margin: auto inside flex",
+        "Responsive Web Design: Mobile-first approach & Media Queries",
+        "Modern CSS: Container Queries (@container) vs Media Queries",
+        "CSS Variables / Custom Properties (--variable-name) & var()",
+        "Modern Math functions: calc(), clamp(), min(), max()",
+        "CSS Transitions: transition-property, duration, timing-function, delay",
+        "CSS Animations: @keyframes, animation-fill-mode, iterations",
+        "CSS Transforms: translate, rotate, scale, skew in 2D and 3D",
+        "Glassmorphism & Backdrop Filter: backdrop-filter: blur()",
+        "CSS Pseudo-classes: :hover, :active, :focus, :focus-visible, :nth-child()",
+        "Modern CSS Selectors: :has() (Parent selector), :is(), :where()",
+        "Z-Index and Stacking Contexts (Why z-index: 9999 sometimes fails)",
+        "Text Truncation: text-overflow: ellipsis & -webkit-line-clamp",
+        "CSS Units: px, rem, em, %, vh, vw, dvh, svh, lvh",
+        "Dark Mode Implementation using prefers-color-scheme & data-theme",
+        "CSS Architecture & BEM methodology (Block Element Modifier)"
+      ]
+    },
+    {
+      "module": "JavaScript Complete Interview Master (160 Questions)",
+      "subsections": [
+        {
+          "name": "Section 1: JavaScript Basics",
+          "questions": [
+            "1. What is JavaScript?",
+            "2. Why JavaScript is used?",
+            "3. Difference between Java and JavaScript?",
+            "4. What is ECMAScript?",
+            "5. What is variable?",
+            "6. Difference between var, let, const?",
+            "7. What is scope?",
+            "8. What is global scope?",
+            "9. What is local scope?",
+            "10. What is block scope?",
+            "11. What is hoisting?",
+            "12. What is temporal dead zone?",
+            "13. What is data type in JavaScript?",
+            "14. Primitive data types?",
+            "15. Non-primitive data types?",
+            "16. Difference between null and undefined?",
+            "17. What is NaN?",
+            "18. What is typeof operator?",
+            "19. What is type coercion?",
+            "20. Difference between == and ===?"
+          ]
+        },
+        {
+          "name": "Section 2: Functions",
+          "questions": [
+            "21. What is function?",
+            "22. What is function declaration?",
+            "23. What is function expression?",
+            "24. What is arrow function?",
+            "25. Difference between normal function and arrow function?",
+            "26. What is callback function?",
+            "27. What is higher order function?",
+            "28. What is pure function?",
+            "29. What is IIFE?",
+            "30. What is closure?",
+            "31. How closure works?",
+            "32. What is lexical scope?",
+            "33. What is default parameter?",
+            "34. What is rest parameter?",
+            "35. What is spread operator?",
+            "36. What is recursion?",
+            "37. What is anonymous function?",
+            "38. What is generator function?",
+            "39. What is currying?",
+            "40. What is function binding?"
+          ]
+        },
+        {
+          "name": "Section 3: Arrays",
+          "questions": [
+            "41. What is array?",
+            "42. How to create array?",
+            "43. What is array length?",
+            "44. What is push()?",
+            "45. What is pop()?",
+            "46. What is shift()?",
+            "47. What is unshift()?",
+            "48. What is map()?",
+            "49. What is filter()?",
+            "50. What is reduce()?",
+            "51. Difference between map and forEach?",
+            "52. What is find()?",
+            "53. What is some()?",
+            "54. What is every()?",
+            "55. What is slice()?",
+            "56. What is splice()?",
+            "57. What is sort()?",
+            "58. How to remove duplicates from array?",
+            "59. How to find max number in array?",
+            "60. How to reverse array?"
+          ]
+        },
+        {
+          "name": "Section 4: Objects",
+          "questions": [
+            "61. What is object?",
+            "62. How to create object?",
+            "63. What is key-value pair?",
+            "64. How to access object property?",
+            "65. What is this keyword?",
+            "66. What is object destructuring?",
+            "67. What is Object.keys()?",
+            "68. What is Object.values()?",
+            "69. What is Object.entries()?",
+            "70. What is shallow copy?",
+            "71. What is deep copy?",
+            "72. What is JSON.stringify()?",
+            "73. What is JSON.parse()?",
+            "74. What is prototype?",
+            "75. What is prototype chain?"
+          ]
+        },
+        {
+          "name": "Section 5: DOM Manipulation",
+          "questions": [
+            "76. What is DOM?",
+            "77. How to select element?",
+            "78. getElementById vs querySelector?",
+            "79. What is event listener?",
+            "80. What is event bubbling?",
+            "81. What is event capturing?",
+            "82. What is event delegation?",
+            "83. How to change text using JS?",
+            "84. How to change CSS using JS?",
+            "85. What is innerHTML?",
+            "86. Difference between innerText and textContent?",
+            "87. How to create element dynamically?",
+            "88. How to remove element?",
+            "89. What is form validation?",
+            "90. What is preventDefault()?"
+          ]
+        },
+        {
+          "name": "Section 6: Asynchronous JavaScript",
+          "questions": [
+            "91. What is synchronous?",
+            "92. What is asynchronous?",
+            "93. What is callback hell?",
+            "94. What is promise?",
+            "95. Promise states?",
+            "96. What is async/await?",
+            "97. What is fetch API?",
+            "98. What is try/catch?",
+            "99. What is setTimeout()?",
+            "100. What is setInterval()?",
+            "101. What is event loop?",
+            "102. What is microtask queue?",
+            "103. What is call stack?",
+            "104. What is concurrency?",
+            "105. What is debouncing?",
+            "106. What is throttling?"
+          ]
+        },
+        {
+          "name": "Section 7: ES6+ Modern Features",
+          "questions": [
+            "107. What is template literal?",
+            "108. What is arrow function?",
+            "109. What is destructuring?",
+            "110. What is default parameter?",
+            "111. What is spread operator?",
+            "112. What is rest operator?",
+            "113. What is class in JS?",
+            "114. What is constructor?",
+            "115. What is import/export?",
+            "116. What is module?"
+          ]
+        },
+        {
+          "name": "Section 8: Advanced JavaScript",
+          "questions": [
+            "117. What is memory management?",
+            "118. What is garbage collection?",
+            "119. What is call(), apply(), bind()?",
+            "120. What is currying?",
+            "121. What is memoization?",
+            "122. What is immutability?",
+            "123. What is strict mode?",
+            "124. What is symbol?",
+            "125. What is BigInt?",
+            "126. What is optional chaining?",
+            "127. What is nullish coalescing?",
+            "128. What is localStorage?",
+            "129. What is sessionStorage?",
+            "130. What is cookies?"
+          ]
+        },
+        {
+          "name": "Section 9: Practical Coding Interview Problems",
+          "questions": [
+            "131. Reverse string",
+            "132. Check palindrome",
+            "133. Find factorial",
+            "134. Fibonacci series",
+            "135. Remove duplicates from array",
+            "136. Find max and min number",
+            "137. Count vowels in a string",
+            "138. Capitalize first letter of each word",
+            "139. Flatten deeply nested array",
+            "140. Merge two sorted arrays",
+            "141. Sort array without built-in sort()",
+            "142. Check anagram strings",
+            "143. Remove falsy values from array",
+            "144. Find second largest number in array",
+            "145. Swap two variables without third variable",
+            "146. Count character frequency in string",
+            "147. Group array of objects by property",
+            "148. Implement custom debounce function",
+            "149. Implement custom throttle function",
+            "150. Implement custom Array.prototype.map()"
+          ]
+        },
+        {
+          "name": "Section 10: Real-World Project Based Questions",
+          "questions": [
+            "151. How you used JavaScript in your real-world project?",
+            "152. How you handled shopping cart logic & calculations?",
+            "153. How you handled client-side search & filtering?",
+            "154. How you managed application state without libraries?",
+            "155. How you stored and secured user session data?",
+            "156. How you optimized JavaScript performance in frontend?",
+            "157. How you handled API errors & network failures gracefully?",
+            "158. How you debug JavaScript code in Chrome DevTools?",
+            "159. What build tools (Vite, Webpack, Babel) you used?",
+            "160. What architectural improvements you would make in future versions?"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "React.js Core & Advanced",
+      "topics": [
+        "What is React and how Virtual DOM & Fiber works?",
+        "JSX Syntax, Babel compilation & React.createElement",
+        "Functional Components vs Class Components",
+        "Props vs State (Immutability & One-way data flow)",
+        "useState Hook: State updates, Batching, Functional state updater",
+        "useEffect Hook: Dependencies array, Mount, Update, and Cleanup",
+        "Preventing Memory Leaks with useEffect cleanups",
+        "useRef Hook: Accessing DOM elements & Persisting values without re-render",
+        "useMemo vs useCallback: When and how to optimize re-renders",
+        "useContext Hook: Prop drilling solution & Context API architecture",
+        "useReducer Hook: Complex state transitions & Redux-like pattern",
+        "Custom Hooks: Reusable business logic extraction",
+        "Conditional Rendering: Ternary, Short-circuit (&&), Switch cases",
+        "Rendering Lists & Keys (Why index as key is dangerous)",
+        "Handling Forms: Controlled Components vs Uncontrolled Components",
+        "React Component Lifecycle equivalents in Functional Hooks",
+        "State Management: Context API vs Redux Toolkit (RTK) vs Zustand",
+        "Code Splitting & Lazy Loading: React.lazy() and Suspense",
+        "Error Boundaries: componentDidCatch & fallback UI",
+        "Higher Order Components (HOC) vs Render Props vs Custom Hooks",
+        "React Router v6+: Routes, Route, Outlet, useParams, useNavigate, Protected Routes",
+        "Server-Side Rendering (SSR) vs Client-Side Rendering (CSR) vs SSG",
+        "Next.js fundamentals: App Router vs Pages Router, Server Components",
+        "Optimistic UI Updates for high perceived performance",
+        "Testing in React: Jest and React Testing Library fundamentals"
+      ]
+    },
+    {
+      "module": "Node.js & Backend Architecture",
+      "topics": [
+        "What is Node.js and its single-threaded Event Loop architecture?",
+        "How Libuv handles asynchronous I/O and worker thread pool",
+        "Global Objects in Node.js: process, __dirname, __filename, Buffer",
+        "CommonJS (require/module.exports) vs ES Modules (import/export)",
+        "Core Module: fs (File System - readFile, writeFile, streams)",
+        "Core Module: path (join, resolve, extname, basename)",
+        "Core Module: http (Creating HTTP server from scratch)",
+        "Core Module: events (EventEmitter - on, emit, once)",
+        "Streams in Node.js: Readable, Writable, Duplex, Transform & pipe()",
+        "What is Express.js and how its Middleware Pipeline works?",
+        "Types of Middleware: Application, Router, Built-in, Error-handling, Third-party",
+        "REST API Design: Resources, URI conventions, HTTP Methods (GET, POST, PUT, PATCH, DELETE)",
+        "HTTP Status Codes: 200, 201, 204, 400, 401, 403, 404, 500",
+        "Authentication: JSON Web Tokens (JWT) creation, signing, verification, and refresh tokens",
+        "Password Hashing with Bcrypt & Salt rounds",
+        "CORS (Cross-Origin Resource Sharing) configuration & preflight OPTIONS requests",
+        "Security Best Practices: Helmet, express-rate-limit, input sanitization",
+        "Connecting to MongoDB with Mongoose: Schemas, Models, Queries, Aggregations",
+        "SQL Databases: PostgreSQL/MySQL with Prisma ORM or Sequelize",
+        "Environment Variables: dotenv, process.env, and secure secret handling",
+        "Error Handling in Express: Centralized global error handling middleware",
+        "File Uploading with Multer: MemoryStorage vs DiskStorage",
+        "WebSockets & Real-Time Communication with Socket.io",
+        "Process Managers: PM2 for cluster mode, zero-downtime reloads, and monitoring",
+        "Containerization: Writing Dockerfile & docker-compose for Node.js apps"
+      ]
+    }
+  ]
+}

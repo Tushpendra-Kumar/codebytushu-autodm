@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: codebytushu-autodm-engine
+    runtime: node
+    plan: free
+    buildCommand: "echo 'Zero external dependencies — ready'"
+    startCommand: "node server.js"
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: GRAPH_API_VERSION
+        value: v21.0
+      - key: AUTOMATION_MODE
+        value: live
+      - key: AUTO_PUBLIC_REPLY
+        value: "true"
+      - key: BRAND_HANDLE
+        value: codebytushu
+      - key: META_VERIFY_TOKEN
+        sync: false
+      - key: META_APP_SECRET
+        sync: false
+      - key: IG_ACCOUNT_ID
+        sync: false
+      - key: META_ACCESS_TOKEN
+        sync: false

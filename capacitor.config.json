@@ -1,0 +1,13 @@
+{
+  "appId": "com.codebytushu.autodm",
+  "appName": "CodeByTushu",
+  "webDir": "templates",
+  "server": {
+    "url": "https://YOUR-VERCEL-APP.vercel.app/tracker",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#ffffff"
+  }
+}

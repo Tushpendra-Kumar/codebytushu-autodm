@@ -1,0 +1,13 @@
+{
+  "name": "codebytushu-instagram",
+  "version": "2.0.0",
+  "description": "CodeByTushu AI Instagram Post, Animated Video & Voiceover Studio",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "calendar": "node generator.js list"
+  },
+  "keywords": ["instagram", "ai", "automation", "codebytushu"],
+  "author": "CodeByTushu",
+  "license": "ISC"
+}

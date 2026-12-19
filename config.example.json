@@ -1,0 +1,13 @@
+{
+  "instagram": {
+    "instagram_account_id": "YOUR_INSTAGRAM_BUSINESS_ACCOUNT_ID",
+    "access_token": "YOUR_META_LONG_LIVED_PAGE_ACCESS_TOKEN",
+    "graph_api_version": "v21.0"
+  },
+  "brand": {
+    "handle": "codebytushu",
+    "name": "CodeByTushu",
+    "website": "codebytushu.com",
+    "email": "codebytushu@gmail.com"
+  }
+}

@@ -1,0 +1,152 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [9 0 R 13 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Length 5267 >>
+stream
+q 0.980 0.976 0.960 rg 0 0 595 842 re f Q
+q 0.058 0.090 0.165 rg 0 814 595 28 re f Q
+BT /F2 10 Tf 0.220 0.740 0.970 rg 36 824 Td (CODEBYTUSHU  |  @codebytushu  -  Official AI & Tech Resource Guide) Tj ET
+BT /F2 9.5 Tf 0.950 0.960 0.980 rg 495 824 Td (Page 1) Tj ET
+q 0.940 0.950 0.970 rg 0 0 595 46 re f Q
+q 0.850 0.880 0.920 rg 0 46 595 1 re f Q
+BT /F2 9 Tf 0.060 0.090 0.160 rg 36 28 Td (Instagram: @codebytushu  |  Follow & Save for Daily AI, Coding & Career Kits!) Tj ET
+BT /F2 9 Tf 0.010 0.520 0.780 rg 36 13 Td (https://instagram.com/codebytushu/) Tj ET
+BT /F2 9 Tf 0.930 0.260 0.260 rg 390 13 Td (YouTube: @codebytushu) Tj ET
+BT /F2 19 Tf 0.060 0.090 0.160 rg 36 784 Td (2 Prompt Codes That Turn ChatGPT Into Your) Tj ET
+BT /F2 19 Tf 0.060 0.090 0.160 rg 36 761 Td (Ruthless Critic \(+1 Bonus\)) Tj ET
+BT /F1 11 Tf 0.280 0.340 0.420 rg 36 736 Td (Stop ChatGPT from just agreeing with you - Devil's Advocate, Autopsy & Pre-Mortem) Tj ET
+BT /F1 11 Tf 0.280 0.340 0.420 rg 36 721 Td (Framework) Tj ET
+q 0.930 0.960 1.000 rg 0.750 0.860 0.990 RG 1 w 36 658 523 48 re B Q
+BT /F2 10 Tf 0.110 0.300 0.850 rg 48 684 Td (CURATED & EXPANDED BY CODEBYTUSHU \(@codebytushu\)) Tj ET
+BT /F1 9.5 Tf 0.150 0.220 0.350 rg 48 668 Td (Includes Devil's Advocate, Autopsy + Bonus Pre-Mortem Prompt Framework & Examples) Tj ET
+BT /F2 12 Tf 0.010 0.520 0.780 rg 36 642 Td (1. WHY CHATGPT AGREES WITH EVERYTHING \(RLHF SYCOPHANCY\)) Tj ET
+q 1.000 1.000 1.000 rg 0.880 0.910 0.940 RG 1 w 36 568 523 68 re B Q
+BT /F1 10 Tf 0.200 0.250 0.330 rg 46 622 Td (By default, AI models are trained to be polite and agreeable. Jab aap koi weak startup) Tj ET
+BT /F1 10 Tf 0.200 0.250 0.330 rg 46 608.5 Td (idea, buggy architecture, ya risky financial decision puchte hain, toh ChatGPT aksar) Tj ET
+BT /F1 10 Tf 0.200 0.250 0.330 rg 46 595 Td (validation deta hai instead of honest critique. Niche diye gaye 3 prompt prefixes is) Tj ET
+BT /F1 10 Tf 0.200 0.250 0.330 rg 46 581.5 Td ("Yes-Man" behavior ko turant override karte hain.) Tj ET
+BT /F2 12 Tf 0.010 0.520 0.780 rg 36 550 Td (2. CODE #1 - DEVIL'S ADVOCATE \(ATTACK WEAK SPOTS\)) Tj ET
+q 1.000 1.000 1.000 rg 0.880 0.910 0.940 RG 1 w 36 489.5 523 54.5 re B Q
+BT /F1 10 Tf 0.200 0.250 0.330 rg 46 530 Td (Jab aap apne prompt ke start mein "Devil's Advocate:" likhte hain, toh AI aapki side) Tj ET
+BT /F1 10 Tf 0.200 0.250 0.330 rg 46 516.5 Td (lena band kar deta hai. Woh counter-arguments, hidden risks, aur uncomfortable truths) Tj ET
+BT /F1 10 Tf 0.200 0.250 0.330 rg 46 503 Td (samne rakhta hai.) Tj ET
+q 0.060 0.080 0.110 rg 36 394.5 523 87 re f Q
+BT /F2 8.5 Tf 0.220 0.740 0.970 rg 46 469.5 Td (COPY-PASTE SYSTEM PROMPT  \(@codebytushu\)) Tj ET
+BT /F3 9.2 Tf 0.950 0.970 0.990 rg 46 453.5 Td (Devil's Advocate: Take the strongest opposing stance against my plan below.) Tj ET
+BT /F3 9.2 Tf 0.950 0.970 0.990 rg 46 440.5 Td (Expose logical flaws, hidden risks, blind spots, and uncomfortable truths I am) Tj ET
+BT /F3 9.2 Tf 0.950 0.970 0.990 rg 46 427.5 Td (ignoring.) Tj ET
+BT /F3 9.2 Tf 0.950 0.970 0.990 rg 46 414.5 Td (Do NOT sugarcoat or validate me.) Tj ET
+BT /F3 9.2 Tf 0.950 0.970 0.990 rg 46 401.5 Td (My idea/plan: [PASTE YOUR IDEA, CODE, OR DECISION HERE]) Tj ET
+q 1.000 1.000 1.000 rg 0.880 0.910 0.940 RG 1 w 36 346.5 523 36 re B Q
+BT /F2 9.5 Tf 0.060 0.090 0.160 rg 46 370.5 Td (* Developer Use Case: "Devil's Advocate: Review my Node.js + MongoDB auth flow and) Tj ET
+BT /F2 9.5 Tf 0.060 0.090 0.160 rg 46 357.5 Td (find 5 security vulnerabilities.") Tj ET
+q 1.000 1.000 1.000 rg 0.880 0.910 0.940 RG 1 w 36 305.5 523 36 re B Q
+BT /F2 9.5 Tf 0.060 0.090 0.160 rg 46 329.5 Td (* Career Use Case: "Devil's Advocate: Why would a hiring manager reject my resume) Tj ET
+BT /F2 9.5 Tf 0.060 0.090 0.160 rg 46 316.5 Td (for a React role?") Tj ET
+q 1.000 1.000 1.000 rg 0.880 0.910 0.940 RG 1 w 36 264.5 523 36 re B Q
+BT /F2 9.5 Tf 0.060 0.090 0.160 rg 46 288.5 Td (* Finance/Startup Use Case: "Devil's Advocate: Tell me why putting 100% savings into) Tj ET
+BT /F2 9.5 Tf 0.060 0.090 0.160 rg 46 275.5 Td (this coin/startup could fail.") Tj ET
+BT /F2 12 Tf 0.010 0.520 0.780 rg 36 245.5 Td (3. CODE #2 - AUTOPSY \(UNCOVER ROOT CAUSE & REAL INTENT\)) Tj ET
+q 1.000 1.000 1.000 rg 0.880 0.910 0.940 RG 1 w 36 185 523 54.5 re B Q
+BT /F1 10 Tf 0.200 0.250 0.330 rg 46 225.5 Td (Kai baar hum galat sawal puch rahe hote hain. "Autopsy:" prefix AI ko force karta hai) Tj ET
+BT /F1 10 Tf 0.200 0.250 0.330 rg 46 212 Td (ki woh aapke prompt ke peeche ka real intent dissect kare aur assumptions ko challenge) Tj ET
+BT /F1 10 Tf 0.200 0.250 0.330 rg 46 198.5 Td (kare.) Tj ET
+q 0.060 0.080 0.110 rg 36 90 523 87 re f Q
+BT /F2 8.5 Tf 0.220 0.740 0.970 rg 46 165 Td (COPY-PASTE SYSTEM PROMPT  \(@codebytushu\)) Tj ET
+BT /F3 9.2 Tf 0.950 0.970 0.990 rg 46 149 Td (Autopsy: Dissect my question below. What is the real underlying problem I am) Tj ET
+BT /F3 9.2 Tf 0.950 0.970 0.990 rg 46 136 Td (trying to solve?) Tj ET
+BT /F3 9.2 Tf 0.950 0.970 0.990 rg 46 123 Td (Challenge every hidden assumption I am making, identify false premises, and) Tj ET
+BT /F3 9.2 Tf 0.950 0.970 0.990 rg 46 110 Td (give me the actual root-cause fix.) Tj ET
+BT /F3 9.2 Tf 0.950 0.970 0.990 rg 46 97 Td (My question: [PASTE YOUR QUESTION OR SITUATION HERE]) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Annot /Subtype /Link /Rect [36 10 240 25] /Border [0 0 0] /A << /S /URI /URI (https://instagram.com/codebytushu/) >> >>
+endobj
+8 0 obj
+<< /Type /Annot /Subtype /Link /Rect [388 10 555 25] /Border [0 0 0] /A << /S /URI /URI (https://youtube.com/@codebytushu) >> >>
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 6 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Annots [7 0 R 8 0 R] >>
+endobj
+10 0 obj
+<< /Length 2988 >>
+stream
+q 0.980 0.976 0.960 rg 0 0 595 842 re f Q
+q 0.058 0.090 0.165 rg 0 814 595 28 re f Q
+BT /F2 10 Tf 0.220 0.740 0.970 rg 36 824 Td (CODEBYTUSHU  |  @codebytushu  -  Official AI & Tech Resource Guide) Tj ET
+BT /F2 9.5 Tf 0.950 0.960 0.980 rg 495 824 Td (Page 2) Tj ET
+q 0.940 0.950 0.970 rg 0 0 595 46 re f Q
+q 0.850 0.880 0.920 rg 0 46 595 1 re f Q
+BT /F2 9 Tf 0.060 0.090 0.160 rg 36 28 Td (Instagram: @codebytushu  |  Follow & Save for Daily AI, Coding & Career Kits!) Tj ET
+BT /F2 9 Tf 0.010 0.520 0.780 rg 36 13 Td (https://instagram.com/codebytushu/) Tj ET
+BT /F2 9 Tf 0.930 0.260 0.260 rg 390 13 Td (YouTube: @codebytushu) Tj ET
+q 1.000 1.000 1.000 rg 0.880 0.910 0.940 RG 1 w 36 769 523 23 re B Q
+BT /F2 9.5 Tf 0.060 0.090 0.160 rg 46 780 Td (* Breaks surface-level symptoms and identifies the actual bottleneck.) Tj ET
+q 1.000 1.000 1.000 rg 0.880 0.910 0.940 RG 1 w 36 728 523 36 re B Q
+BT /F2 9.5 Tf 0.060 0.090 0.160 rg 46 752 Td (* Prevents optimizing the wrong thing \(e.g., tweaking resume fonts when project) Tj ET
+BT /F2 9.5 Tf 0.060 0.090 0.160 rg 46 739 Td (impact is missing\).) Tj ET
+BT /F2 12 Tf 0.010 0.520 0.780 rg 36 709 Td (4. BONUS CODE #3 BY CODEBYTUSHU - PRE-MORTEM \(FUTURE FAILURE SHIELD\)) Tj ET
+q 1.000 1.000 1.000 rg 0.880 0.910 0.940 RG 1 w 36 662 523 41 re B Q
+BT /F1 10 Tf 0.200 0.250 0.330 rg 46 689 Td (CodeByTushu ki taraf se extra framework: koi bhi project, feature, ya career switch) Tj ET
+BT /F1 10 Tf 0.200 0.250 0.330 rg 46 675.5 Td (start karne se pehle AI se 6 mahine baad ka failure post-mortem karwayein.) Tj ET
+q 0.060 0.080 0.110 rg 36 567 523 87 re f Q
+BT /F2 8.5 Tf 0.220 0.740 0.970 rg 46 642 Td (COPY-PASTE SYSTEM PROMPT  \(@codebytushu\)) Tj ET
+BT /F3 9.2 Tf 0.950 0.970 0.990 rg 46 626 Td (Pre-Mortem: Imagine it is 6 months from today and my project/plan failed) Tj ET
+BT /F3 9.2 Tf 0.950 0.970 0.990 rg 46 613 Td (completely.) Tj ET
+BT /F3 9.2 Tf 0.950 0.970 0.990 rg 46 600 Td (List the top 5 realistic reasons why it failed, ordered by probability, and) Tj ET
+BT /F3 9.2 Tf 0.950 0.970 0.990 rg 46 587 Td (give a concrete prevention step I can take today.) Tj ET
+BT /F3 9.2 Tf 0.950 0.970 0.990 rg 46 574 Td (Project/Plan: [DESCRIBE YOUR PROJECT OR GOAL]) Tj ET
+q 1.000 1.000 1.000 rg 0.880 0.910 0.940 RG 1 w 36 532 523 23 re B Q
+BT /F2 9.5 Tf 0.060 0.090 0.160 rg 46 543 Td (* Ideal before launching a SaaS, shipping a major DB migration, or switching jobs.) Tj ET
+q 1.000 1.000 1.000 rg 0.880 0.910 0.940 RG 1 w 36 491 523 36 re B Q
+BT /F2 9.5 Tf 0.060 0.090 0.160 rg 46 515 Td (* Master Combo: Combine all 3 -> "Run Devil's Advocate + Autopsy + Pre-Mortem on) Tj ET
+BT /F2 9.5 Tf 0.060 0.090 0.160 rg 46 502 Td (this plan.") Tj ET
+q 0.060 0.090 0.160 rg 36 418 523 58 re f Q
+BT /F2 11 Tf 0.220 0.740 0.970 rg 48 456 Td (FOLLOW @CODEBYTUSHU FOR MORE AI, CODING & JOB RESOURCES!) Tj ET
+BT /F1 9.5 Tf 0.950 0.960 0.980 rg 48 438 Td (Share this PDF with a friend who uses ChatGPT daily. Subscribe on YouTube: @codebytushu) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Annot /Subtype /Link /Rect [36 10 240 25] /Border [0 0 0] /A << /S /URI /URI (https://instagram.com/codebytushu/) >> >>
+endobj
+12 0 obj
+<< /Type /Annot /Subtype /Link /Rect [388 10 555 25] /Border [0 0 0] /A << /S /URI /URI (https://youtube.com/@codebytushu) >> >>
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 10 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Annots [11 0 R 12 0 R] >>
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000122 00000 n 
+0000000192 00000 n 
+0000000267 00000 n 
+0000000335 00000 n 
+0000005653 00000 n 
+0000005798 00000 n 
+0000005942 00000 n 
+0000006110 00000 n 
+0000009150 00000 n 
+0000009296 00000 n 
+0000009441 00000 n 
+trailer << /Size 14 /Root 1 0 R >>
+startxref
+9613
+%%EOF

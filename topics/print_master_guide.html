@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CodeByTushu Full Stack Web Development Curriculum</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4;
+      margin: 20mm 15mm 20mm 15mm;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #1e293b;
+      background: #ffffff;
+      line-height: 1.6;
+      font-size: 13px;
+    }
+    .cover {
+      page-break-after: always;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 90vh;
+      text-align: center;
+      padding: 40px;
+      border: 2px solid #e2e8f0;
+      border-radius: 20px;
+    }
+    .cover h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 46px;
+      color: #0f172a;
+      line-height: 1.15;
+      margin: 20px 0 10px 0;
+    }
+    .cover .subtitle {
+      font-size: 18px;
+      color: #64748b;
+      margin-bottom: 30px;
+    }
+    .cover .badge {
+      display: inline-block;
+      padding: 6px 18px;
+      background: #0f172a;
+      color: #38bdf8;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .cover .meta {
+      margin-top: 40px;
+      font-size: 14px;
+      color: #475569;
+    }
+    .cover .meta strong { color: #0f172a; }
+
+    .module-card {
+      margin-bottom: 25px;
+      page-break-inside: avoid;
+    }
+    .module-header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sub-section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0284c7;
+      margin: 14px 0 6px 0;
+      padding-bottom: 4px;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .topic-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+    .topic-item {
+      padding: 6px 10px;
+      background: #f8fafc;
+      border-left: 3px solid #38bdf8;
+      border-radius: 4px;
+      font-size: 12px;
+      color: #334155;
+    }
+    .print-btn-bar {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      background: #ffffff;
+      padding: 8px 16px;
+      border-radius: 30px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      z-index: 1000;
+    }
+    .print-btn {
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    @media print {
+      .print-btn-bar { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="print-btn-bar">
+    <button class="print-btn" onclick="window.print()">📥 Save / Print as PDF</button>
+  </div>
+
+  <!-- Cover Page -->
+  <div class="cover">
+    <div class="badge">CodeByTushu Official Curriculum</div>
+    <h1>Full Stack Web Development<br>& JavaScript Master Guide</h1>
+    <div class="subtitle">HTML5 • CSS3 • 160 JavaScript Questions • React.js • Node.js Backend</div>
+    <div class="meta">
+      Created for: <strong>@codebytushu</strong><br>
+      YouTube: <strong>youtube.com/@codebytushu</strong><br>
+      Total Topics: <strong>250+ Master Interview & Project Questions</strong>
+    </div>
+  </div>
+
+  <div id="contentContainer" style="padding-top: 20px;"></div>
+
+  <script>
+    fetch('./master_topics.json')
+      .then(r => r.json())
+      .then(data => {
+        const container = document.getElementById('contentContainer');
+        data.sections.forEach(sec => {
+          const mod = document.createElement('div');
+          mod.className = 'module-card';
+          
+          let html = `<div class="module-header"><span>${sec.module}</span></div>`;
+
+          if (sec.topics) {
+            html += '<div class="topic-list">';
+            sec.topics.forEach((t, i) => {
+              html += `<div class="topic-item"><strong>${i+1}.</strong> ${t}</div>`;
+            });
+            html += '</div>';
+          }
+
+          if (sec.subsections) {
+            sec.subsections.forEach(sub => {
+              html += `<div class="sub-section-title">${sub.name}</div>`;
+              html += '<div class="topic-list">';
+              sub.questions.forEach(q => {
+                html += `<div class="topic-item">${q}</div>`;
+              });
+              html += '</div>';
+            });
+          }
+
+          mod.innerHTML = html;
+          container.appendChild(mod);
+        });
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "day": "Day 1 (Basics)",
+    "category": "JavaScript",
+    "badge": "JS",
+    "title": "JavaScript Nullish Coalescing (??) vs OR (||)",
+    "subtitle": "Stop making this common bug in your production code.",
+    "code": "// Problem with || operator\nconst count = 0;\nconst qty1 = count || 10;\nconsole.log(qty1); // 10 ❌ (0 is falsy, but valid!)\n\n// Solution with ?? (Nullish Coalescing)\nconst qty2 = count ?? 10;\nconsole.log(qty2); // 0 ✅ (Only checks null / undefined)",
+    "keyPoints": [
+      "|| returns right side for ANY falsy value (0, '', false, NaN)",
+      "?? returns right side ONLY for null or undefined",
+      "Use ?? whenever 0 or false are valid numbers/booleans!"
+    ],
+    "caption": "🔥 Stop making this beginner bug in JavaScript! 💡\n\nMany developers still use || (Logical OR) for default values, but it breaks whenever the value is 0 or false!\n\nFollow @codebytushu for daily coding tips & tutorials!\n.\n.\n#javascript #webdev #frontend #codebytushu"
+  },
+  {
+    "id": 2,
+    "day": "Day 2 (Basics)",
+    "category": "JavaScript",
+    "badge": "JS",
+    "title": "Difference Between == and === in JavaScript",
+    "subtitle": "Loose Equality vs Strict Equality Explained",
+    "code": "// == (Loose Equality - Performs Type Coercion)\nconsole.log(5 == '5');       // true (Converts string to number)\nconsole.log(0 == false);     // true\nconsole.log(null == undefined); // true\n\n// === (Strict Equality - Compares Value & Type)\nconsole.log(5 === '5');      // false ❌\nconsole.log(0 === false);    // false ❌\nconsole.log(null === undefined); // false ❌",
+    "keyPoints": [
+      "== converts operands to the same type before comparing",
+      "=== checks both value and type without conversion",
+      "Always use === to prevent unpredictable type coercion bugs!"
+    ],
+    "caption": "⚡️ Difference Between == and === in JavaScript 🎯\n\nNever use == unless you have a specific reason! Strict equality (===) prevents mysterious bugs.\n\nSave this for your interview prep! 📌\nFollow @codebytushu for daily JavaScript fundamentals!\n.\n.\n#javascript #codingtips #codebytushu #frontenddeveloper"
+  },
+  {
+    "id": 3,
+    "day": "Day 3 (Functions)",
+    "category": "JavaScript",
+    "badge": "CLOSURE",
+    "title": "What is Closure & How Does It Work?",
+    "subtitle": "A function bundled with its lexical environment",
+    "code": "function createCounter() {\n    let count = 0; // Private variable\n    return function() {\n        count++;\n        return count;\n    };\n}\n\nconst counter = createCounter();\nconsole.log(counter()); // 1\nconsole.log(counter()); // 2\nconsole.log(counter()); // 3",
+    "keyPoints": [
+      "Inner function remembers variables from its outer scope",
+      "Variables remain accessible even after parent function returns",
+      "Used for data privacy, currying, and memoization"
+    ],
+    "caption": "🧠 Master JavaScript Closures in 30 Seconds! 🚀\n\nA closure gives you access to an outer function's scope from an inner function.\n\nSave this cheat sheet! 💾\nFollow @codebytushu for more daily JS concepts!\n.\n.\n#javascript #closure #webdevelopment #codebytushu"
+  },
+  {
+    "id": 4,
+    "day": "Day 4 (Arrays)",
+    "category": "JavaScript",
+    "badge": "ARRAY",
+    "title": "Difference Between map() and forEach()",
+    "subtitle": "Which one should you use and why?",
+    "code": "const numbers = [1, 2, 3];\n\n// 1. forEach() -> Returns undefined (Mutates or executes side effects)\nnumbers.forEach(n => console.log(n * 2));\n\n// 2. map() -> Returns a BRAND NEW array (Pure & Chainable)\nconst doubled = numbers.map(n => n * 2);\nconsole.log(doubled); // [2, 4, 6] ✅",
+    "keyPoints": [
+      "map() returns a new array without modifying original",
+      "forEach() returns undefined and cannot be chained",
+      "Use map() when transforming data; forEach() for side-effects"
+    ],
+    "caption": "📊 map() vs forEach() in JavaScript 🎯\n\nStop using forEach() when you need a transformed array!\n\nSave this quick guide! 📌\nFollow @codebytushu for daily coding tips! 🔥\n.\n.\n#javascript #arraymethods #frontend #codebytushu"
+  },
+  {
+    "id": 5,
+    "day": "Day 5 (Async)",
+    "category": "JavaScript",
+    "badge": "ASYNC",
+    "title": "JavaScript Event Loop & Microtask Queue",
+    "subtitle": "Understand execution order: Call Stack vs Promise vs setTimeout",
+    "code": "console.log('1'); // Synchronous\n\nsetTimeout(() => {\n    console.log('2'); // Macrotask Queue\n}, 0);\n\nPromise.resolve().then(() => {\n    console.log('3'); // Microtask Queue (Higher Priority)\n});\n\nconsole.log('4'); // Synchronous\n\n// Output: 1 -> 4 -> 3 -> 2",
+    "keyPoints": [
+      "Synchronous code in Call Stack executes first",
+      "Microtasks (Promises) execute before Macrotasks",
+      "Macrotasks (setTimeout, setInterval) execute last"
+    ],
+    "caption": "⚡️ Master the JavaScript Event Loop! 🤯\n\nOne of the most common tricky questions asked in frontend interviews.\n\nSave this post! 📌\nFollow @codebytushu for Web Dev tutorials! 🚀\n.\n.\n#javascript #eventloop #asyncjavascript #codebytushu"
+  },
+  {
+    "id": 6,
+    "day": "Day 6 (Coding)",
+    "category": "JavaScript",
+    "badge": "CODE",
+    "title": "How to Remove Duplicates From an Array",
+    "subtitle": "3 Different ways from Beginner to Pro",
+    "code": "const arr = [1, 2, 2, 3, 4, 4, 5];\n\n// Method 1: Set (Fastest & Modern 1-Liner) ⭐\nconst unique1 = [...new Set(arr)];\n\n// Method 2: filter() & indexOf()\nconst unique2 = arr.filter((item, index) => arr.indexOf(item) === index);\n\nconsole.log(unique1); // [1, 2, 3, 4, 5] ✅",
+    "keyPoints": [
+      "new Set() creates a collection of unique values in O(n) time",
+      "Spread operator [...] converts Set back into an Array",
+      "Cleanest and most optimal approach for coding interviews"
+    ],
+    "caption": "🔥 1-Line Array Deduplication in JavaScript! 💡\n\nUse Set for fast, clean O(n) duplicate removal.\n\nSave for later! 💾\nFollow @codebytushu for daily coding solutions! 🚀\n.\n.\n#javascript #codingtips #datastructures #codebytushu"
+  }
+]

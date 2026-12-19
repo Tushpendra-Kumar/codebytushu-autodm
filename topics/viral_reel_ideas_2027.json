@@ -1,0 +1,968 @@
+{
+  "brand": "@codebytushu",
+  "yearScope": "2026-2027",
+  "totalIdeas": 120,
+  "updatedAt": "2026-12-19T10:15:19.012Z",
+  "ideas": [
+    {
+      "id": 1,
+      "category": "01. 2026-2027 Hiring Alerts, HR Email Lists & Off-Campus Drives",
+      "reelHookTitle": "50+ Tech Companies Hiring Freshers (Dec 2026 – Feb 2027) + Direct HR Emails",
+      "ctaKeyword": "EMAIL",
+      "pdfLeadMagnet": "50 Verified HR Emails + Official Career Links PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 2,
+      "category": "01. 2026-2027 Hiring Alerts, HR Email Lists & Off-Campus Drives",
+      "reelHookTitle": "Top 30 Global Capability Centres (GCCs) in India Hiring Freshers in 2027",
+      "ctaKeyword": "GCC",
+      "pdfLeadMagnet": "GCC Careers Directory + Role Checklist PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 3,
+      "category": "01. 2026-2027 Hiring Alerts, HR Email Lists & Off-Campus Drives",
+      "reelHookTitle": "25 Funded Indian Startups Hiring Intern-to-Hire Devs (No CGPA Cutoff)",
+      "ctaKeyword": "STARTUP",
+      "pdfLeadMagnet": "25 Startup Careers & Founder/HR Outreach List PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 4,
+      "category": "01. 2026-2027 Hiring Alerts, HR Email Lists & Off-Campus Drives",
+      "reelHookTitle": "2027 Batch Off-Campus Hiring Calendar (Month-by-Month Drives)",
+      "ctaKeyword": "CALENDAR",
+      "pdfLeadMagnet": "2027 Off-Campus Hiring Tracker PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 5,
+      "category": "01. 2026-2027 Hiring Alerts, HR Email Lists & Off-Campus Drives",
+      "reelHookTitle": "15 Product Companies That Hire Without DSA Heavy Rounds (Project-Based)",
+      "ctaKeyword": "PROJECTJOB",
+      "pdfLeadMagnet": "15 Project-First Companies List + Apply Links PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 6,
+      "category": "01. 2026-2027 Hiring Alerts, HR Email Lists & Off-Campus Drives",
+      "reelHookTitle": "Tier-3 College Se Top MNCs Mein Apply Karne Ke 20 Verified Direct Links",
+      "ctaKeyword": "MNC",
+      "pdfLeadMagnet": "20 Direct MNC Fresher Portal Links PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 7,
+      "category": "01. 2026-2027 Hiring Alerts, HR Email Lists & Off-Campus Drives",
+      "reelHookTitle": "30 FinTech & SaaS Companies Actively Hiring Backend/Full-Stack Freshers",
+      "ctaKeyword": "FINTECH",
+      "pdfLeadMagnet": "FinTech & SaaS Hiring List + Tech Stack PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 8,
+      "category": "01. 2026-2027 Hiring Alerts, HR Email Lists & Off-Campus Drives",
+      "reelHookTitle": "December-January Year-End Quiet Hiring Drives (Jab Log Apply Nahi Karte)",
+      "ctaKeyword": "QUIETHIRE",
+      "pdfLeadMagnet": "Year-End Active Hiring Companies PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 9,
+      "category": "01. 2026-2027 Hiring Alerts, HR Email Lists & Off-Campus Drives",
+      "reelHookTitle": "100+ Tech Recruiters LinkedIn & Email Directory (Bengaluru, Noida, Hyd, Pune)",
+      "ctaKeyword": "RECRUITER",
+      "pdfLeadMagnet": "City-Wise Tech Recruiter Directory PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 10,
+      "category": "01. 2026-2027 Hiring Alerts, HR Email Lists & Off-Campus Drives",
+      "reelHookTitle": "Walk-In & Hackathons-to-Hire Drives Q1 2027 Complete List",
+      "ctaKeyword": "WALKIN",
+      "pdfLeadMagnet": "Q1 2027 Hiring Challenges & Walk-In PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 11,
+      "category": "01. 2026-2027 Hiring Alerts, HR Email Lists & Off-Campus Drives",
+      "reelHookTitle": "20 AI-First Startups in India Hiring Junior AI/Python Engineers",
+      "ctaKeyword": "AIJOBS",
+      "pdfLeadMagnet": "20 AI Startups Hiring List + Required Skills PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 12,
+      "category": "01. 2026-2027 Hiring Alerts, HR Email Lists & Off-Campus Drives",
+      "reelHookTitle": "Companies Hiring React & Next.js Freshers Under 48-Hour Assignment Round",
+      "ctaKeyword": "REACTJOB",
+      "pdfLeadMagnet": "Assignment-Based Hiring Companies PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 13,
+      "category": "02. Cold Email, Referrals & Hidden Job Portals (Low-Competition Hacks)",
+      "reelHookTitle": "7 Hidden Job Portals Jahan Naukri/LinkedIn Se 10x Kam Competition Hai",
+      "ctaKeyword": "PORTALS",
+      "pdfLeadMagnet": "7 Hidden Tech Job Portals + Strategy PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 14,
+      "category": "02. Cold Email, Referrals & Hidden Job Portals (Low-Competition Hacks)",
+      "reelHookTitle": "Cold Email Formula Jisse HR Reply Karti Hai (With 5 Proven Templates)",
+      "ctaKeyword": "COLDEMAIL",
+      "pdfLeadMagnet": "5 High-Reply Cold Email Templates PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 15,
+      "category": "02. Cold Email, Referrals & Hidden Job Portals (Low-Competition Hacks)",
+      "reelHookTitle": "LinkedIn Par Referral Mangne Ka Exact Message (90% Log Yeh Galti Karte Hain)",
+      "ctaKeyword": "REFERRAL",
+      "pdfLeadMagnet": "Referral DM Scripts + Follow-Up Cadence PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 16,
+      "category": "02. Cold Email, Referrals & Hidden Job Portals (Low-Competition Hacks)",
+      "reelHookTitle": "How to Find Any Company HR or Engineering Manager Email in 30 Seconds",
+      "ctaKeyword": "FINDEMAIL",
+      "pdfLeadMagnet": "Email Finder Tools & Verification Playbook PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 17,
+      "category": "02. Cold Email, Referrals & Hidden Job Portals (Low-Competition Hacks)",
+      "reelHookTitle": "Wellfound + YC Startups Par Direct Founders Ko Message Karne Ka Tarika",
+      "ctaKeyword": "FOUNDER",
+      "pdfLeadMagnet": "YC & Wellfound Direct Founder Pitch Kit PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 18,
+      "category": "02. Cold Email, Referrals & Hidden Job Portals (Low-Competition Hacks)",
+      "reelHookTitle": "Follow-Up Email System (Day 1, Day 4, Day 7) Jo Ghosted Applications Jaga De",
+      "ctaKeyword": "FOLLOWUP",
+      "pdfLeadMagnet": "3-Step Recruiter Follow-Up Templates PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 19,
+      "category": "02. Cold Email, Referrals & Hidden Job Portals (Low-Competition Hacks)",
+      "reelHookTitle": "GitHub Hiring Boards: 10 Repos Jo Daily Real Fresher Jobs Update Karte Hain",
+      "ctaKeyword": "JOBREPOS",
+      "pdfLeadMagnet": "10 Curated GitHub Job Tracker Repos PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 20,
+      "category": "02. Cold Email, Referrals & Hidden Job Portals (Low-Competition Hacks)",
+      "reelHookTitle": "Zero Experience? Cold Email Mein College Projects Kaise Pitch Karein",
+      "ctaKeyword": "FRESHERDM",
+      "pdfLeadMagnet": "Fresher Project-Pitch Cold Email Pack PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 21,
+      "category": "02. Cold Email, Referrals & Hidden Job Portals (Low-Competition Hacks)",
+      "reelHookTitle": "Boolean Search Strings Jo LinkedIn & Google Par Hidden Jobs Dhoondh De",
+      "ctaKeyword": "BOOLEAN",
+      "pdfLeadMagnet": "Recruiter Boolean Search Cheat Sheet PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 22,
+      "category": "02. Cold Email, Referrals & Hidden Job Portals (Low-Competition Hacks)",
+      "reelHookTitle": "How to Turn Internship Rejection Into a Future Full-Time Interview Call",
+      "ctaKeyword": "BOUNCEBACK",
+      "pdfLeadMagnet": "Post-Rejection Networking Script PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 23,
+      "category": "02. Cold Email, Referrals & Hidden Job Portals (Low-Competition Hacks)",
+      "reelHookTitle": "Twitter/X Tech Hiring Hack: Founders Directly Hire Kaise Karte Hain",
+      "ctaKeyword": "XHIRING",
+      "pdfLeadMagnet": "Tech Twitter Job Hunt & Pitch Guide PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 24,
+      "category": "02. Cold Email, Referrals & Hidden Job Portals (Low-Competition Hacks)",
+      "reelHookTitle": "Naukri.com Profile Algorithm Hack (Daily 9 AM Trick For Recruiter Calls)",
+      "ctaKeyword": "NAUKRI",
+      "pdfLeadMagnet": "Naukri & LinkedIn Profile Rank Checklist PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 25,
+      "category": "03. ATS Resume, Portfolio & LinkedIn Optimization",
+      "reelHookTitle": "Why 80% Fresher Resumes Get Auto-Rejected in 3 Seconds (ATS Truth)",
+      "ctaKeyword": "ATS",
+      "pdfLeadMagnet": "90+ ATS Score Developer Resume Template PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 26,
+      "category": "03. ATS Resume, Portfolio & LinkedIn Optimization",
+      "reelHookTitle": "LaTeX vs Canva Resume: Recruiters Kya Dekhte Hain in 2027",
+      "ctaKeyword": "RESUME",
+      "pdfLeadMagnet": "Jake-Style Clean ATS LaTeX/Word Template PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 27,
+      "category": "03. ATS Resume, Portfolio & LinkedIn Optimization",
+      "reelHookTitle": "50 Power Action Verbs & Metrics Jo Boring Resume Bullets Ko Pro Banayein",
+      "ctaKeyword": "BULLETS",
+      "pdfLeadMagnet": "50 Resume Bullet Formulas + Examples PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 28,
+      "category": "03. ATS Resume, Portfolio & LinkedIn Optimization",
+      "reelHookTitle": "AI-Augmented Engineer Resume: 2027 Mein Apne Resume Mein AI Skills Kaise Likhein",
+      "ctaKeyword": "AIRESUME",
+      "pdfLeadMagnet": "2027 AI-Ready Resume Keywords Guide PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 29,
+      "category": "03. ATS Resume, Portfolio & LinkedIn Optimization",
+      "reelHookTitle": "LinkedIn Profile Checklist Jo Inbound Recruiter DMs Laati Hai",
+      "ctaKeyword": "LINKEDIN",
+      "pdfLeadMagnet": "LinkedIn Headline, About & Featured Guide PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 30,
+      "category": "03. ATS Resume, Portfolio & LinkedIn Optimization",
+      "reelHookTitle": "GitHub Profile README Ko Mini-Portfolio Kaise Banayein in 15 Mins",
+      "ctaKeyword": "README",
+      "pdfLeadMagnet": "Pro GitHub Profile README Templates PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 31,
+      "category": "03. ATS Resume, Portfolio & LinkedIn Optimization",
+      "reelHookTitle": "3 Portfolio Mistakes Jo Senior Devs Turant Reject Kar Dete Hain",
+      "ctaKeyword": "PORTFOLIO",
+      "pdfLeadMagnet": "High-Converting Dev Portfolio Wireframe PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 32,
+      "category": "03. ATS Resume, Portfolio & LinkedIn Optimization",
+      "reelHookTitle": "No Internship? Resume Mein Experience Section Kaise Fill Karein",
+      "ctaKeyword": "NOEXP",
+      "pdfLeadMagnet": "Freelance, Open-Source & Capstone Guide PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 33,
+      "category": "03. ATS Resume, Portfolio & LinkedIn Optimization",
+      "reelHookTitle": "10 Resume Red Flags Jo Aapka Interview Call Rok Rahe Hain",
+      "ctaKeyword": "REDFLAGS",
+      "pdfLeadMagnet": "Resume Audit & Fix Checklist PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 34,
+      "category": "03. ATS Resume, Portfolio & LinkedIn Optimization",
+      "reelHookTitle": "Role-Specific Resume Keywords: Frontend vs Backend vs Full-Stack",
+      "ctaKeyword": "KEYWORDS",
+      "pdfLeadMagnet": "Role-Wise ATS Keyword Bank PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 35,
+      "category": "03. ATS Resume, Portfolio & LinkedIn Optimization",
+      "reelHookTitle": "How to Write a 3-Line Cover Note Jo Portfolio Click Double Kar De",
+      "ctaKeyword": "COVERNOTE",
+      "pdfLeadMagnet": "Short Cover Note & Intro Templates PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 36,
+      "category": "03. ATS Resume, Portfolio & LinkedIn Optimization",
+      "reelHookTitle": "Live Demo Video Trick: Apne Project Ka 30s Loom/GIF Resume Mein Kaise Lagayein",
+      "ctaKeyword": "DEMOTRICK",
+      "pdfLeadMagnet": "Project Showcase & Deployment Checklist PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 37,
+      "category": "04. AI Tools, Vibe Coding & Prompt Engineering for Developers",
+      "reelHookTitle": "Stop Copy-Pasting From ChatGPT: 2027 AI Developer Stack (Cursor, Claude, Bolt)",
+      "ctaKeyword": "AISTACK",
+      "pdfLeadMagnet": "2027 AI Developer Stack & Free Tiers PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 38,
+      "category": "04. AI Tools, Vibe Coding & Prompt Engineering for Developers",
+      "reelHookTitle": "3 ChatGPT Prompt Codes That Force 100% Honesty (Devils Advocate + Autopsy)",
+      "ctaKeyword": "PROMPT",
+      "pdfLeadMagnet": "Ruthless Critic ChatGPT Prompt Pack PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 39,
+      "category": "04. AI Tools, Vibe Coding & Prompt Engineering for Developers",
+      "reelHookTitle": "Build & Deploy a Full-Stack SaaS MVP in 15 Minutes Using AI Agents",
+      "ctaKeyword": "MVP",
+      "pdfLeadMagnet": "AI SaaS Builder Prompts & Workflow PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 40,
+      "category": "04. AI Tools, Vibe Coding & Prompt Engineering for Developers",
+      "reelHookTitle": "50 Best Prompts For Debugging, API Design, SQL & Unit Testing",
+      "ctaKeyword": "DEVPROMPT",
+      "pdfLeadMagnet": "50 Copy-Paste Developer Prompts PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 41,
+      "category": "04. AI Tools, Vibe Coding & Prompt Engineering for Developers",
+      "reelHookTitle": "Cursor Rules (.cursorrules) Setup Jo AI Ko Senior Engineer Banaye",
+      "ctaKeyword": "CURSOR",
+      "pdfLeadMagnet": "Production .cursorrules Templates PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 42,
+      "category": "04. AI Tools, Vibe Coding & Prompt Engineering for Developers",
+      "reelHookTitle": "AI Code Review Prompt: Interview Se Pehle Apna Project Audit Karwayein",
+      "ctaKeyword": "AUDIT",
+      "pdfLeadMagnet": "Full-Stack Code & Security Audit Prompt PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 43,
+      "category": "04. AI Tools, Vibe Coding & Prompt Engineering for Developers",
+      "reelHookTitle": "Free AI Tools Every Indian Student Must Use (With UPI/Free Tier Guide)",
+      "ctaKeyword": "FREEAI",
+      "pdfLeadMagnet": "Free AI Tools & Student Hacks India PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 44,
+      "category": "04. AI Tools, Vibe Coding & Prompt Engineering for Developers",
+      "reelHookTitle": "How to Use AI to Learn Any New Tech Stack 3x Faster (No Tutorial Hell)",
+      "ctaKeyword": "LEARNFAST",
+      "pdfLeadMagnet": "30-Day AI-Assisted Learning System PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 45,
+      "category": "04. AI Tools, Vibe Coding & Prompt Engineering for Developers",
+      "reelHookTitle": "RAG & AI Agents Kya Hote Hain? Fresher Friendly Project Architecture",
+      "ctaKeyword": "RAG",
+      "pdfLeadMagnet": "Beginner RAG & AI Agent Project Guide PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 46,
+      "category": "04. AI Tools, Vibe Coding & Prompt Engineering for Developers",
+      "reelHookTitle": "NotebookLM + Gemini Hack: 100-Page Tech Docs Ko 10 Min Mein Master Karein",
+      "ctaKeyword": "STUDYAI",
+      "pdfLeadMagnet": "AI Study & Interview Prep Workflow PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 47,
+      "category": "04. AI Tools, Vibe Coding & Prompt Engineering for Developers",
+      "reelHookTitle": "Prompt Engineering Interview Questions Asked in 2027 AI Startups",
+      "ctaKeyword": "AIQNA",
+      "pdfLeadMagnet": "Top 25 AI & Prompt Interview Q&A PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 48,
+      "category": "04. AI Tools, Vibe Coding & Prompt Engineering for Developers",
+      "reelHookTitle": "Automated Bug-Fix & Test-Generation Workflow Using Local LLMs / CLI",
+      "ctaKeyword": "AICLI",
+      "pdfLeadMagnet": "AI Coding CLI Productivity Guide PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 49,
+      "category": "05. Unique GitHub Repos, Free APIs & Project Ideas (No More Weather Apps)",
+      "reelHookTitle": "Stop Putting Weather & Calculator Apps on Resume: Build These 5 Real Projects",
+      "ctaKeyword": "PROJECTS",
+      "pdfLeadMagnet": "5 Production-Grade Fresher Project Specs PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 50,
+      "category": "05. Unique GitHub Repos, Free APIs & Project Ideas (No More Weather Apps)",
+      "reelHookTitle": "7 Underrated GitHub Repos Jo Har Developer Ko Bookmark Karne Chahiye",
+      "ctaKeyword": "GITHUB",
+      "pdfLeadMagnet": "7 Must-Star GitHub Repos Directory PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 51,
+      "category": "05. Unique GitHub Repos, Free APIs & Project Ideas (No More Weather Apps)",
+      "reelHookTitle": "10 Free Public APIs Jisse Aap Unique Portfolio Projects Bana Sakte Hain",
+      "ctaKeyword": "FREEAPIS",
+      "pdfLeadMagnet": "10 Free APIs + Project Ideas PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 52,
+      "category": "05. Unique GitHub Repos, Free APIs & Project Ideas (No More Weather Apps)",
+      "reelHookTitle": "Build an AI Resume Matcher / ATS Scorer (Step-by-Step Full Stack Guide)",
+      "ctaKeyword": "ATSPROJECT",
+      "pdfLeadMagnet": "AI ATS Scorer Architecture & Code PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 53,
+      "category": "05. Unique GitHub Repos, Free APIs & Project Ideas (No More Weather Apps)",
+      "reelHookTitle": "Real-Time Collaborative Whiteboard / Chat App Using WebSockets & Redis",
+      "ctaKeyword": "WEBSOCKET",
+      "pdfLeadMagnet": "Real-Time System Project Blueprint PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 54,
+      "category": "05. Unique GitHub Repos, Free APIs & Project Ideas (No More Weather Apps)",
+      "reelHookTitle": "Build a Chrome Extension That Solves a Real Problem (24-Hour Weekend Project)",
+      "ctaKeyword": "EXTENSION",
+      "pdfLeadMagnet": "Chrome Extension Starter & Monetize PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 55,
+      "category": "05. Unique GitHub Repos, Free APIs & Project Ideas (No More Weather Apps)",
+      "reelHookTitle": "Open Source Contribution Kaise Start Karein (First PR in 30 Minutes)",
+      "ctaKeyword": "OPENSOURCE",
+      "pdfLeadMagnet": "Beginner-Friendly Open Source Guide PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 56,
+      "category": "05. Unique GitHub Repos, Free APIs & Project Ideas (No More Weather Apps)",
+      "reelHookTitle": "SaaS Boilerplate Architecture: Auth, Rate Limiting, Payments & Logs",
+      "ctaKeyword": "BOILERPLATE",
+      "pdfLeadMagnet": "Production SaaS Starter Checklist PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 57,
+      "category": "05. Unique GitHub Repos, Free APIs & Project Ideas (No More Weather Apps)",
+      "reelHookTitle": "Build a URL Shortener + Analytics Dashboard (System Design + Code)",
+      "ctaKeyword": "URLSHORT",
+      "pdfLeadMagnet": "Scalable URL Shortener Code & Design PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 58,
+      "category": "05. Unique GitHub Repos, Free APIs & Project Ideas (No More Weather Apps)",
+      "reelHookTitle": "Log Monitor & Webhook Alerting Tool (Backend Resume Booster Project)",
+      "ctaKeyword": "BACKENDPROJ",
+      "pdfLeadMagnet": "Backend Monitoring Project Spec PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 59,
+      "category": "05. Unique GitHub Repos, Free APIs & Project Ideas (No More Weather Apps)",
+      "reelHookTitle": "Docker + CI/CD Deploy Pipeline Apne Project Mein 15 Min Mein Add Karein",
+      "ctaKeyword": "CICD",
+      "pdfLeadMagnet": "GitHub Actions + Docker Deployment PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 60,
+      "category": "05. Unique GitHub Repos, Free APIs & Project Ideas (No More Weather Apps)",
+      "reelHookTitle": "5 Micro-SaaS Ideas Jo Indian College Students Weekend Par Launch Kar Sakte Hain",
+      "ctaKeyword": "MICROSAAS",
+      "pdfLeadMagnet": "5 Micro-SaaS Ideas + Tech Stack PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 61,
+      "category": "06. Remote Global Jobs, USD Freelancing & Intern-to-Hire",
+      "reelHookTitle": "15 Global Remote Job Boards Paying Indian Developers in USD ($)",
+      "ctaKeyword": "REMOTE",
+      "pdfLeadMagnet": "15 Global Remote Job Boards + Tips PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 62,
+      "category": "06. Remote Global Jobs, USD Freelancing & Intern-to-Hire",
+      "reelHookTitle": "How to Land Your First International Remote Internship From India",
+      "ctaKeyword": "GLOBALINTERN",
+      "pdfLeadMagnet": "Remote Internship Outreach Playbook PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 63,
+      "category": "06. Remote Global Jobs, USD Freelancing & Intern-to-Hire",
+      "reelHookTitle": "Freelancing vs Job in 2027: First ₹1 Lakh Online Kaise Kamayein as a Dev",
+      "ctaKeyword": "FREELANCE",
+      "pdfLeadMagnet": "First Freelance Client Proposal Kit PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 64,
+      "category": "06. Remote Global Jobs, USD Freelancing & Intern-to-Hire",
+      "reelHookTitle": "Upwork & Fiverr Nahi — Ye 5 High-Ticket Client Platforms Try Karein",
+      "ctaKeyword": "CLIENTS",
+      "pdfLeadMagnet": "5 Underrated Freelance Platforms PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 65,
+      "category": "06. Remote Global Jobs, USD Freelancing & Intern-to-Hire",
+      "reelHookTitle": "Async Communication & Git Habits Jo Remote Companies Screen Karti Hain",
+      "ctaKeyword": "ASYNCWORK",
+      "pdfLeadMagnet": "Remote Engineer Readiness Checklist PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 66,
+      "category": "06. Remote Global Jobs, USD Freelancing & Intern-to-Hire",
+      "reelHookTitle": "Cold Pitching Local Businesses & Startups For Website/Automation Projects",
+      "ctaKeyword": "LOCALPITCH",
+      "pdfLeadMagnet": "Agency/Freelance Cold Pitch Scripts PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 67,
+      "category": "06. Remote Global Jobs, USD Freelancing & Intern-to-Hire",
+      "reelHookTitle": "Employer of Record (Deel, Remote.com) Kya Hota Hai? USD Salary Guide India",
+      "ctaKeyword": "USDPAY",
+      "pdfLeadMagnet": "Global Remote Offer & Tax Basics PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 68,
+      "category": "06. Remote Global Jobs, USD Freelancing & Intern-to-Hire",
+      "reelHookTitle": "How to Convert a ₹15k Internship Into a ₹10 LPA+ PPO Offer",
+      "ctaKeyword": "PPO",
+      "pdfLeadMagnet": "90-Day Intern-to-PPO Action Plan PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 69,
+      "category": "06. Remote Global Jobs, USD Freelancing & Intern-to-Hire",
+      "reelHookTitle": "Top 20 Async-First Companies Hiring Worldwide (No Location Restriction)",
+      "ctaKeyword": "ASYNCJOBS",
+      "pdfLeadMagnet": "20 Worldwide Remote Companies PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 70,
+      "category": "06. Remote Global Jobs, USD Freelancing & Intern-to-Hire",
+      "reelHookTitle": "Building in Public on LinkedIn/X: Inbound Offers Kaise Aate Hain",
+      "ctaKeyword": "BUILDINPUB",
+      "pdfLeadMagnet": "30-Day Build-in-Public Content Plan PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 71,
+      "category": "06. Remote Global Jobs, USD Freelancing & Intern-to-Hire",
+      "reelHookTitle": "Part-Time Paid Open-Source Bounties (Algora, Gitcoin, IssueHunt)",
+      "ctaKeyword": "BOUNTIES",
+      "pdfLeadMagnet": "Paid Coding Bounties Platforms Guide PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 72,
+      "category": "06. Remote Global Jobs, USD Freelancing & Intern-to-Hire",
+      "reelHookTitle": "How to Price Your First Freelance Web/App Project Without Undercharging",
+      "ctaKeyword": "PRICING",
+      "pdfLeadMagnet": "Freelance Pricing & Contract Template PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 73,
+      "category": "07. DSA, System Design & Interview Secrets (Fresher-Focused)",
+      "reelHookTitle": "2000 Questions Mat Karo: Sirf Ye 15 DSA Patterns Master Karo",
+      "ctaKeyword": "DSA15",
+      "pdfLeadMagnet": "15 DSA Patterns + LeetCode List PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 74,
+      "category": "07. DSA, System Design & Interview Secrets (Fresher-Focused)",
+      "reelHookTitle": "Blind 75 vs NeetCode 150 vs Striver Sheet: 2027 Mein Kya Best Hai",
+      "ctaKeyword": "DSASHEET",
+      "pdfLeadMagnet": "90-Day Smart DSA Study Plan PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 75,
+      "category": "07. DSA, System Design & Interview Secrets (Fresher-Focused)",
+      "reelHookTitle": "\"Tell Me About a Time Your Code Failed\" — Fresher Answer Formula",
+      "ctaKeyword": "BEHAVIORAL",
+      "pdfLeadMagnet": "Top 15 HR & Behavioral Answer Scripts PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 76,
+      "category": "07. DSA, System Design & Interview Secrets (Fresher-Focused)",
+      "reelHookTitle": "System Design For Freshers: Load Balancer, Caching, CDN, Sharding in 60s",
+      "ctaKeyword": "SYSDESIGN",
+      "pdfLeadMagnet": "Fresher System Design Cheat Sheet PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 77,
+      "category": "07. DSA, System Design & Interview Secrets (Fresher-Focused)",
+      "reelHookTitle": "SQL Interview Questions Asked in 90% Product & GCC Interviews",
+      "ctaKeyword": "SQL",
+      "pdfLeadMagnet": "Top 30 SQL Queries & Joins Cheat Sheet PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 78,
+      "category": "07. DSA, System Design & Interview Secrets (Fresher-Focused)",
+      "reelHookTitle": "OOPs + DBMS + OS One-Night Revision Notes Before Placement Test",
+      "ctaKeyword": "CSCORE",
+      "pdfLeadMagnet": "CS Fundamentals Quick Revision PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 79,
+      "category": "07. DSA, System Design & Interview Secrets (Fresher-Focused)",
+      "reelHookTitle": "Live Coding Round Mein Stuck Ho Jao Toh Kya Bolein (Interviewer Psychology)",
+      "ctaKeyword": "INTERVIEWHACK",
+      "pdfLeadMagnet": "Think-Aloud Interview Framework PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 80,
+      "category": "07. DSA, System Design & Interview Secrets (Fresher-Focused)",
+      "reelHookTitle": "Top 10 Tricky JavaScript Output Questions (Jo Har Frontend Round Mein Aate Hain)",
+      "ctaKeyword": "JSOUTPUT",
+      "pdfLeadMagnet": "25 Tricky JS Output Questions + Answers PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 81,
+      "category": "07. DSA, System Design & Interview Secrets (Fresher-Focused)",
+      "reelHookTitle": "Time & Space Complexity Cheat Sheet (Big-O Visual Guide)",
+      "ctaKeyword": "BIGO",
+      "pdfLeadMagnet": "Big-O Complexity Visual Cheat Sheet PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 82,
+      "category": "07. DSA, System Design & Interview Secrets (Fresher-Focused)",
+      "reelHookTitle": "Machine Coding Round Guide: 90 Minutes Mein React/JS App Kaise Banayein",
+      "ctaKeyword": "MACHINECODE",
+      "pdfLeadMagnet": "Machine Coding Round Checklist + Examples PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 83,
+      "category": "07. DSA, System Design & Interview Secrets (Fresher-Focused)",
+      "reelHookTitle": "Salary Negotiation Scripts For Freshers (Even With 1 Offer)",
+      "ctaKeyword": "SALARY",
+      "pdfLeadMagnet": "HR Salary Negotiation Scripts PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 84,
+      "category": "07. DSA, System Design & Interview Secrets (Fresher-Focused)",
+      "reelHookTitle": "Mock Interview Self-Audit: 10 Questions Jisse Pata Chale Aap Ready Ho Ya Nahi",
+      "ctaKeyword": "READYCHECK",
+      "pdfLeadMagnet": "Placement Readiness Scorecard PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 85,
+      "category": "08. JavaScript, React, Node.js & Backend Production Tricks",
+      "reelHookTitle": "JavaScript Event Loop, Promises & Microtasks Visualized Simply",
+      "ctaKeyword": "ASYNC",
+      "pdfLeadMagnet": "Event Loop & Async JS Notes PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 86,
+      "category": "08. JavaScript, React, Node.js & Backend Production Tricks",
+      "reelHookTitle": "Closures, Hoisting & TDZ — Real-World Uses Beyond Interviews",
+      "ctaKeyword": "CLOSURE",
+      "pdfLeadMagnet": "JS Closures & Scope Deep-Dive PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 87,
+      "category": "08. JavaScript, React, Node.js & Backend Production Tricks",
+      "reelHookTitle": "Debouncing vs Throttling Production Code (Search & Scroll Optimization)",
+      "ctaKeyword": "DEBOUNCE",
+      "pdfLeadMagnet": "Debounce & Throttle Code Pack PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 88,
+      "category": "08. JavaScript, React, Node.js & Backend Production Tricks",
+      "reelHookTitle": "React useEffect Cleanup & Custom Hooks Best Practices",
+      "ctaKeyword": "REACT",
+      "pdfLeadMagnet": "React Hooks & Performance Patterns PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 89,
+      "category": "08. JavaScript, React, Node.js & Backend Production Tricks",
+      "reelHookTitle": "Node.js + Express JWT Auth, Rate Limiter & Error Middleware Architecture",
+      "ctaKeyword": "NODE",
+      "pdfLeadMagnet": "Production Express Security Boilerplate PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 90,
+      "category": "08. JavaScript, React, Node.js & Backend Production Tricks",
+      "reelHookTitle": "REST API vs GraphQL vs WebSockets vs gRPC — Kab Kya Use Karein",
+      "ctaKeyword": "APITYPE",
+      "pdfLeadMagnet": "API Architecture Comparison Sheet PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 91,
+      "category": "08. JavaScript, React, Node.js & Backend Production Tricks",
+      "reelHookTitle": "MongoDB Indexing & Query Optimization (Slow API Ko 10x Fast Karein)",
+      "ctaKeyword": "MONGODB",
+      "pdfLeadMagnet": "MongoDB Performance & Indexing Guide PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 92,
+      "category": "08. JavaScript, React, Node.js & Backend Production Tricks",
+      "reelHookTitle": "Modern CSS Grid & Flexbox: Responsive Layouts in 5 Lines",
+      "ctaKeyword": "CSS",
+      "pdfLeadMagnet": "Modern CSS Layout Cheat Sheet PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 93,
+      "category": "08. JavaScript, React, Node.js & Backend Production Tricks",
+      "reelHookTitle": "TypeScript Essentials For React/Node Devs in 15 Minutes",
+      "ctaKeyword": "TS",
+      "pdfLeadMagnet": "TypeScript Production Patterns PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 94,
+      "category": "08. JavaScript, React, Node.js & Backend Production Tricks",
+      "reelHookTitle": "Next.js Server Components vs Client Components Explained Clearly",
+      "ctaKeyword": "NEXTJS",
+      "pdfLeadMagnet": "Next.js App Router Architecture PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 95,
+      "category": "08. JavaScript, React, Node.js & Backend Production Tricks",
+      "reelHookTitle": "Web Security Basics Every Dev Must Know (CORS, XSS, CSRF, SQLi)",
+      "ctaKeyword": "SECURITY",
+      "pdfLeadMagnet": "Web Security Checklist For Devs PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 96,
+      "category": "08. JavaScript, React, Node.js & Backend Production Tricks",
+      "reelHookTitle": "Docker For Beginners: Apni App Ko Containerize Kaise Karein",
+      "ctaKeyword": "DOCKER",
+      "pdfLeadMagnet": "Docker Commands & Dockerfile Guide PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 97,
+      "category": "09. Free Tech Certifications, Scholarships, Hackathons & Student Packs",
+      "reelHookTitle": "GitHub Student Developer Pack: ₹2,00,000+ Ke Free Tools & Cloud Credits",
+      "ctaKeyword": "STUDENTPACK",
+      "pdfLeadMagnet": "GitHub Student Pack Activation Guide PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 98,
+      "category": "09. Free Tech Certifications, Scholarships, Hackathons & Student Packs",
+      "reelHookTitle": "Top 10 Free Verified Tech Certifications (Google, Microsoft, AWS, Meta)",
+      "ctaKeyword": "CERTS",
+      "pdfLeadMagnet": "10 Free Official Certification Links PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 99,
+      "category": "09. Free Tech Certifications, Scholarships, Hackathons & Student Packs",
+      "reelHookTitle": "2027 Global & Indian Hackathons Calendar (Cash Prizes + Direct Hiring)",
+      "ctaKeyword": "HACKATHON",
+      "pdfLeadMagnet": "2027 Hackathon & Winning Pitch Deck PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 100,
+      "category": "09. Free Tech Certifications, Scholarships, Hackathons & Student Packs",
+      "reelHookTitle": "GSoC, LFX Mentorship & Outreachy: Paid Open-Source Programs 2027 Guide",
+      "ctaKeyword": "GSOC",
+      "pdfLeadMagnet": "GSoC & LFX Application Timeline + Tips PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 101,
+      "category": "09. Free Tech Certifications, Scholarships, Hackathons & Student Packs",
+      "reelHookTitle": "Free Cloud Credits For Student Projects (AWS, Azure, GCP, Vercel, Railway)",
+      "ctaKeyword": "CLOUDFREE",
+      "pdfLeadMagnet": "Free Hosting & Cloud Credits Guide PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 102,
+      "category": "09. Free Tech Certifications, Scholarships, Hackathons & Student Packs",
+      "reelHookTitle": "Top 10 Developer Newsletters & Websites Jo Seniors Daily Padhte Hain",
+      "ctaKeyword": "RESOURCES",
+      "pdfLeadMagnet": "Curated Senior Dev Reading List PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 103,
+      "category": "09. Free Tech Certifications, Scholarships, Hackathons & Student Packs",
+      "reelHookTitle": "Free Interactive Coding & System Design Practice Platforms (Beyond LeetCode)",
+      "ctaKeyword": "PRACTICE",
+      "pdfLeadMagnet": "12 Free Coding Practice Platforms PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 104,
+      "category": "09. Free Tech Certifications, Scholarships, Hackathons & Student Packs",
+      "reelHookTitle": "Google Summer of Code Proposal Template Jo Actually Select Hota Hai",
+      "ctaKeyword": "GSOCPROP",
+      "pdfLeadMagnet": "Winning GSoC Proposal Structure PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 105,
+      "category": "09. Free Tech Certifications, Scholarships, Hackathons & Student Packs",
+      "reelHookTitle": "College Tech Communities & Fellowships Offering Stipends in India",
+      "ctaKeyword": "FELLOWSHIP",
+      "pdfLeadMagnet": "Indian Tech Fellowships Directory PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 106,
+      "category": "09. Free Tech Certifications, Scholarships, Hackathons & Student Packs",
+      "reelHookTitle": "Free UI/UX Asset Sites, Icons, Illustrations & Fonts For Developers",
+      "ctaKeyword": "UIASSETS",
+      "pdfLeadMagnet": "25 Free Dev UI/Design Resources PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 107,
+      "category": "09. Free Tech Certifications, Scholarships, Hackathons & Student Packs",
+      "reelHookTitle": "Free API Testing, Monitoring & Database Hosting Stack For Side Projects",
+      "ctaKeyword": "DEVSTACK",
+      "pdfLeadMagnet": "Zero-Cost Production Hobby Stack PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 108,
+      "category": "09. Free Tech Certifications, Scholarships, Hackathons & Student Packs",
+      "reelHookTitle": "How to Win Your First Hackathon in 24 Hours (Idea -> Pitch -> Demo)",
+      "ctaKeyword": "WINHACK",
+      "pdfLeadMagnet": "Hackathon Winning Checklist & Pitch PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 109,
+      "category": "10. Contrarian, Myth-Buster & Underrated Career/Tech Ideas",
+      "reelHookTitle": "Why Learning 5 Programming Languages Is Keeping You Unemployed",
+      "ctaKeyword": "FOCUS",
+      "pdfLeadMagnet": "Single-Stack Mastery 90-Day Roadmap PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 110,
+      "category": "10. Contrarian, Myth-Buster & Underrated Career/Tech Ideas",
+      "reelHookTitle": "College CGPA vs Skills in 2027: Exact Cutoff Reality Check",
+      "ctaKeyword": "CGPA",
+      "pdfLeadMagnet": "Low-CGPA Off-Campus Strategy Guide PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 111,
+      "category": "10. Contrarian, Myth-Buster & Underrated Career/Tech Ideas",
+      "reelHookTitle": "Tier-3 College Se ₹12-20 LPA Kaise Pahuche (Zero-Hype Realistic Plan)",
+      "ctaKeyword": "TIER3",
+      "pdfLeadMagnet": "Tier-3 to Product Tech Blueprint PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 112,
+      "category": "10. Contrarian, Myth-Buster & Underrated Career/Tech Ideas",
+      "reelHookTitle": "Career Gap / Switch From Non-Tech to Software Dev in 2027",
+      "ctaKeyword": "SWITCH",
+      "pdfLeadMagnet": "Non-Tech to Dev Transition Roadmap PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 113,
+      "category": "10. Contrarian, Myth-Buster & Underrated Career/Tech Ideas",
+      "reelHookTitle": "Stop Buying ₹10,000 Courses: Free Equivalent Roadmap From Scratch",
+      "ctaKeyword": "FREEROADMAP",
+      "pdfLeadMagnet": "100% Free Full-Stack + AI Roadmap PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 114,
+      "category": "10. Contrarian, Myth-Buster & Underrated Career/Tech Ideas",
+      "reelHookTitle": "Why Your 10 Certificates Are Worthless Without 2 Deployed Projects",
+      "ctaKeyword": "DEPLOY",
+      "pdfLeadMagnet": "Deployment & Real-User Proof Guide PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 115,
+      "category": "10. Contrarian, Myth-Buster & Underrated Career/Tech Ideas",
+      "reelHookTitle": "The 2-Hour Daily Coding Routine For Busy College / Working Devs",
+      "ctaKeyword": "ROUTINE",
+      "pdfLeadMagnet": "2-Hour High-Output Study Tracker PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 116,
+      "category": "10. Contrarian, Myth-Buster & Underrated Career/Tech Ideas",
+      "reelHookTitle": "Service-Based vs Product-Based vs Startup: First Job Kahan Leni Chahiye",
+      "ctaKeyword": "CAREERCHOICE",
+      "pdfLeadMagnet": "First Job Decision Matrix PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 117,
+      "category": "10. Contrarian, Myth-Buster & Underrated Career/Tech Ideas",
+      "reelHookTitle": "Why Most Freshers Quit After 50 Rejections (And How to Fix Conversion)",
+      "ctaKeyword": "CONVERSION",
+      "pdfLeadMagnet": "Application-to-Interview Funnel Tracker PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 118,
+      "category": "10. Contrarian, Myth-Buster & Underrated Career/Tech Ideas",
+      "reelHookTitle": "7 Chrome Extensions Jo Har Software Developer Ke Browser Mein Honi Chahiye",
+      "ctaKeyword": "CHROMEEXT",
+      "pdfLeadMagnet": "7 Productivity Chrome Extensions PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 119,
+      "category": "10. Contrarian, Myth-Buster & Underrated Career/Tech Ideas",
+      "reelHookTitle": "VS Code Extensions & Shortcuts Jo Coding Speed Double Kar Dein",
+      "ctaKeyword": "VSCODE",
+      "pdfLeadMagnet": "VS Code Pro Setup & Shortcuts PDF",
+      "status": "idea_ready"
+    },
+    {
+      "id": 120,
+      "category": "10. Contrarian, Myth-Buster & Underrated Career/Tech Ideas",
+      "reelHookTitle": "2027 Tech Layoffs vs Hiring Boom: Kaunse Roles Safe Hain Aur Kaunse Risky",
+      "ctaKeyword": "TRENDS2027",
+      "pdfLeadMagnet": "2027 Tech Skills & Market Report PDF",
+      "status": "idea_ready"
+    }
+  ]
+}

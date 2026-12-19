@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeByTushu Creator Suite — Image & Video Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./dashboard.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- TOP DASHBOARD BAR -->
+  <header class="dash-header">
+    <div class="brand-wrap">
+      <img src="./avatar.png" class="brand-avatar-img" alt="CodeByTushu">
+      <div class="brand-text">
+        <h1>CodeByTushu Creator Suite</h1>
+        <span class="brand-badge">Image &amp; Video Studio</span>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <a href="../topics/print_master_guide.html" target="_blank" class="btn-curriculum">
+        📚 Master Topics Guide
+      </a>
+
+      <div class="download-dropdown-wrap">
+        <button class="btn-download-main" onclick="toggleDropdown()">
+          📥 Export ▾
+        </button>
+        <div class="dropdown-menu" id="downloadDropdown">
+            <button class="dropdown-item" onclick="downloadImage()">
+              🖼️ Direct Image Download (PNG)
+            </button>
+            <button class="dropdown-item" onclick="downloadVideo()">
+              🎬 Video Download (MP4 / WebM)
+            </button>
+            <button class="dropdown-item" onclick="downloadTopicPdf()">
+              📄 Topic PDF Download (For Drive)
+            </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3-ZONE CREATOR DASHBOARD -->
+  <div class="dash-shell">
+
+    <!-- ZONE A: LEFT NAVIGATION RAIL -->
+    <aside class="dash-nav">
+      <div class="nav-group">
+        <div class="nav-section-caption">Workspace</div>
+        <button class="nav-btn active" data-tab="tab-ai" onclick="switchTab('tab-ai', this)">
+          <span class="nav-icon">✨</span>
+          <span>AI Generator</span>
+        </button>
+        <button class="nav-btn" data-tab="tab-themes" onclick="switchTab('tab-themes', this)">
+          <span class="nav-icon">🎨</span>
+          <span>Theme Studio</span>
+        </button>
+        <button class="nav-btn" data-tab="tab-editor" onclick="switchTab('tab-editor', this)">
+          <span class="nav-icon">📝</span>
+          <span>Content Editor</span>
+        </button>
+        <button class="nav-btn" data-tab="tab-topics" onclick="switchTab('tab-topics', this)">
+          <span class="nav-icon">📚</span>
+          <span>Topics Bank</span>
+        </button>
+        <button class="nav-btn" data-tab="tab-autodm" onclick="switchTab('tab-autodm', this)">
+          <span class="nav-icon">🎯</span>
+          <span>CTA &amp; AutoDM</span>
+        </button>
+        <button class="nav-btn" data-tab="tab-exports" onclick="switchTab('tab-exports', this)">
+          <span class="nav-icon">📦</span>
+          <span>Export Queue</span>
+        </button>
+      </div>
+
+      <div class="nav-footer-card">
+        <strong>@codebytushu</strong>
+        <span id="dashServerStatus">Checking local MP4 engine...</span>
+      </div>
+    </aside>
+
+    <!-- ZONE B: ACTIVE MODULE PANEL -->
+    <section class="dash-drawer">
+
+      <!-- TAB 1: AI GENERATOR -->
+      <div class="tab-pane active" id="tab-ai">
+        <div class="pane-header">
+          <div>
+            <div class="pane-title">AI Topic-to-Media Generator</div>
+            <div class="pane-sub">Select or enter a topic to auto-build Image &amp; Video</div>
+          </div>
+        </div>
+
+        <div class="ai-card">
+          <div class="field-group">
+            <label>Studio Format</label>
+            <select id="videoFormatSelect" onchange="onVideoFormatChanged(this.value)">
+              <option value="reel" selected>🎬 Original Reel (9:16 • 1080×1920 + Branded PDF)</option>
+              <option value="code">💻 Code Typing Video (4:5 • 1080×1350)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label>
+              <span>Quick Pick from 250+ Topics</span>
+              <button onclick="toggleGeminiKey()" style="background:none;border:none;color:#2563eb;font-size:11px;font-weight:700;cursor:pointer;text-decoration:underline;">API Key</button>
+            </label>
+            <select id="presetSelect" onchange="onTopicSelected(this.value)">
+              <option value="">-- Choose JavaScript / React / CSS / Node --</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label>Your Reel Idea / Topic / Thought</label>
+            <input type="text" id="customTopicInput" placeholder="e.g. TCS / Zoho hiring freshers or JS Closures">
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+            <div class="field-group">
+              <label>Company / Entity (Optional)</label>
+              <input type="text" id="reelCompanyInput" placeholder="e.g. Accenture, Google">
+            </div>
+            <div class="field-group">
+              <label>Deadline / Date (Optional)</label>
+              <input type="text" id="reelDeadlineInput" placeholder="e.g. 20 Dec 2026">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Reference Reel Link (Optional)</label>
+            <input type="text" id="reelUrlInput" placeholder="https://www.instagram.com/reel/...">
+          </div>
+
+          <div class="field-group">
+            <label>Extra Context / Script / Notes (Optional)</label>
+            <textarea id="reelContentInput" style="min-height: 68px; font-family: inherit;" placeholder="Paste vacancy details, eligibility, script, or key points for AI research & PDF..."></textarea>
+          </div>
+
+          <div class="field-group">
+            <label>Category Module</label>
+            <select id="aiCategoryInput">
+              <option value="CAREER / JOBS">Jobs / Vacancies / HR Emails</option>
+              <option value="JAVASCRIPT">JavaScript</option>
+              <option value="HTML5">HTML5</option>
+              <option value="CSS3">CSS3</option>
+              <option value="REACT">React.js</option>
+              <option value="NODE.JS">Node.js</option>
+              <option value="DSA">DSA / LeetCode</option>
+              <option value="AI / TOOLS">AI &amp; Tech Tools</option>
+            </select>
+          </div>
+
+          <div id="geminiKeyPanel" style="display: none;" class="field-group">
+            <label>Gemini API Key (Saved locally)</label>
+            <input type="password" id="geminiKeyInput" placeholder="AIza..." onchange="saveGeminiKey(this.value)">
+          </div>
+
+          <button class="btn-primary-full" id="btnReelResearch" onclick="runReelResearchAndBuild()" style="background:#1e40af;">
+            🔬 Research &amp; Build Original Reel + PDF
+          </button>
+          <button class="btn-soft" id="btnAiGenerate" onclick="runAiAutoGenerate()" style="width:100%;">
+            ⚡ Quick Code-Post Generate
+          </button>
+        </div>
+
+        <div class="research-box" id="reelResearchBox">
+          <h4>🔬 AI Topic Research &amp; Creative Ideas</h4>
+          <ul id="reelResearchList"></ul>
+          <h4>💡 Creative Hook Angles</h4>
+          <ul id="reelCreativeList"></ul>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h4 style="margin:0;">🎙️ Spoken Reel Script</h4>
+            <button onclick="copyFieldText('reelScriptOut', this)" style="background:none;border:none;color:#2563eb;font-size:11px;font-weight:700;cursor:pointer;">📋 Copy</button>
+          </div>
+          <textarea id="reelScriptOut" style="min-height:92px; font-family:inherit; background:#ffffff;"></textarea>
+        </div>
+
+        <div style="display:flex; gap:8px;">
+          <button class="btn-soft" style="flex:1;" onclick="switchTab('tab-themes')">🎨 Customize Theme</button>
+          <button class="btn-soft" style="flex:1;" onclick="switchTab('tab-editor')">📝 Fine-Tune Text</button>
+        </div>
+      </div>
+
+      <!-- TAB 2: UNLIMITED THEME STUDIO -->
+      <div class="tab-pane" id="tab-themes">
+        <div class="pane-header">
+          <div>
+            <div class="pane-title">Unlimited Theme Studio</div>
+            <div class="pane-sub" id="themeCountLabel">Create &amp; save unlimited custom palettes</div>
+          </div>
+          <button class="btn-soft" onclick="toggleThemeBuilder()">+ New Theme</button>
+        </div>
+
+        <div class="themes-toolbar">
+          <button class="btn-soft" style="flex:1;" onclick="applyRandomTheme(false)">🎲 Random Light</button>
+          <button class="btn-soft" style="flex:1;" onclick="applyRandomTheme(true)">🌙 Random Dark</button>
+        </div>
+
+        <!-- Custom Unlimited Theme Builder Drawer -->
+        <div class="custom-theme-builder" id="customThemeBuilder">
+          <div class="field-group">
+            <label>Custom Theme Name</label>
+            <input type="text" id="customThemeName" placeholder="e.g. Royal Gold Editorial" value="My Custom Theme">
+          </div>
+
+          <div class="color-picker-grid">
+            <label class="color-picker-cell">
+              <span>Background</span>
+              <input type="color" id="cpBg" value="#faf9f6" oninput="previewCustomColors()">
+            </label>
+            <label class="color-picker-cell">
+              <span>Card Surface</span>
+              <input type="color" id="cpCard" value="#ffffff" oninput="previewCustomColors()">
+            </label>
+            <label class="color-picker-cell">
+              <span>Title Text</span>
+              <input type="color" id="cpTitle" value="#121417" oninput="previewCustomColors()">
+            </label>
+            <label class="color-picker-cell">
+              <span>Accent Pill</span>
+              <input type="color" id="cpAccent" value="#2563eb" oninput="previewCustomColors()">
+            </label>
+            <label class="color-picker-cell" style="grid-column: span 2;">
+              <span>Code Window Background</span>
+              <input type="color" id="cpCode" value="#0f141c" oninput="previewCustomColors()">
+            </label>
+          </div>
+
+          <div style="display:flex; gap:8px;">
+            <button class="btn-primary-full" onclick="saveNewCustomTheme()">💾 Save Unlimited Theme</button>
+          </div>
+        </div>
+
+        <div class="themes-container" id="themesGrid"></div>
+      </div>
+
+      <!-- TAB 3: CONTENT EDITOR -->
+      <div class="tab-pane" id="tab-editor">
+        <div class="pane-header">
+          <div>
+            <div class="pane-title">Post &amp; Video Content Editor</div>
+            <div class="pane-sub">Customize headlines, code snippet &amp; end CTA</div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Category Tag &amp; File Tab</label>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            <input type="text" id="tagInput" value="JAVASCRIPT" oninput="refreshCanvas()">
+            <input type="text" id="fileNameInput" value="closure.js" oninput="refreshCanvas()">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Main Title (Editorial Serif)</label>
+          <input type="text" id="titleInput" value="What is Closure &amp; How Does It Work?" oninput="refreshCanvas()">
+        </div>
+
+        <div class="field-group">
+          <label>Subtitle / Hook</label>
+          <input type="text" id="subtitleInput" value="A function bundled with its lexical environment" oninput="refreshCanvas()">
+        </div>
+
+        <div class="field-group">
+          <label>Code Snippet</label>
+          <textarea id="codeInput" oninput="refreshCanvas()">function createCounter() {
+  let count = 0; // Private variable
+  return function () {
+    count++;
+    return count;
+  };
+}
+
+const counter = createCounter();
+console.log(counter()); // 1
+console.log(counter()); // 2</textarea>
+        </div>
+
+        <div class="field-group">
+          <label>Key Takeaways (1 per line)</label>
+          <textarea id="pointsInput" oninput="refreshCanvas()">Inner function remembers variables from its outer scope
+Variables remain accessible even after parent returns
+Used for data privacy, currying, and memoization</textarea>
+        </div>
+
+        <div class="field-group">
+          <label>YouTube Channel Hyperlink</label>
+          <input type="text" id="youtubeInput" value="https://youtube.com/@codebytushu" oninput="refreshCanvas()">
+        </div>
+
+        <div class="cta-toggle-row">
+          <label for="ctaEnabledToggle">
+            <input type="checkbox" id="ctaEnabledToggle" checked onchange="setCtaEnabled(this.checked)">
+            <span>Enable Dynamic End CTA in Video</span>
+          </label>
+          <button class="btn-soft" type="button" onclick="regenerateDynamicCta()" style="padding:5px 10px; font-size:11px;">✨ Regenerate</button>
+        </div>
+
+        <div class="field-group">
+          <label>
+            <span>Video End CTA Keyword &amp; Message</span>
+            <span class="cta-char-meta" id="ctaCharMeta">0 / 145 chars</span>
+          </label>
+          <input type="text" id="ctaKeywordInput" value="CLOSURE" placeholder="e.g. EMAIL, JS, PYTHON, SQL, NOTES" oninput="syncKeywordFromEditor(this.value)" style="margin-bottom:4px;">
+          <textarea id="ctaInput" style="min-height: 76px; font-family: inherit;" oninput="onCtaMessageEdited()"></textarea>
+        </div>
+
+        <div id="editorCtaStatusBanner" class="cta-alert-banner pending"></div>
+      </div>
+
+      <!-- TAB 4: TOPICS BANK EXPLORER -->
+      <div class="tab-pane" id="tab-topics">
+        <div class="pane-header">
+          <div>
+            <div class="pane-title">250+ Master Topics Explorer</div>
+            <div class="pane-sub">Click any topic to instantly generate Post &amp; Video</div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 120px; gap:8px;">
+          <input type="text" id="topicSearchInput" placeholder="Search topic (e.g. hoisting, grid, jwt)..." oninput="renderTopicsExplorer()">
+          <select id="topicFilterCat" onchange="renderTopicsExplorer()">
+            <option value="ALL">All</option>
+            <option value="JAVASCRIPT">JS (160)</option>
+            <option value="HTML5">HTML5</option>
+            <option value="CSS3">CSS3</option>
+            <option value="REACT">React</option>
+            <option value="NODE.JS">Node.js</option>
+          </select>
+        </div>
+
+        <div class="topics-list-scroll" id="topicsExplorerList"></div>
+      </div>
+
+      <!-- TAB 5: DYNAMIC CTA, RESOURCE MAPPING & SUPERPROFILE AUTODM -->
+      <div class="tab-pane" id="tab-autodm">
+        <div class="pane-header">
+          <div>
+            <div class="pane-title">Dynamic CTA &amp; Automation</div>
+            <div class="pane-sub">AI CTA preview, resource mapping &amp; comment trigger sync</div>
+          </div>
+          <a href="/tracker" target="_blank" class="btn-soft">📡 Live Tracker</a>
+          <a href="https://superprofile.bio/creator/auto-dm" target="_blank" class="btn-soft">🔗 SuperProfile</a>
+        </div>
+
+        <div id="ctaResourceBanner" class="cta-alert-banner pending"></div>
+
+        <!-- Admin CTA Controls -->
+        <div class="cta-toggle-row">
+          <label for="ctaEnabledToggleAdmin">
+            <input type="checkbox" id="ctaEnabledToggleAdmin" checked onchange="setCtaEnabled(this.checked)">
+            <span>CTA Active in Final Video</span>
+          </label>
+          <div style="display:flex; gap:6px;">
+            <button class="btn-soft" type="button" onclick="regenerateDynamicCta()" style="padding:5px 9px; font-size:11px;">✨ Regenerate</button>
+            <button class="btn-soft" type="button" onclick="setStageMode('cta')" style="padding:5px 9px; font-size:11px;">🎯 Video Preview</button>
+          </div>
+        </div>
+
+        <!-- Live Mobile-Friendly CTA Card Preview -->
+        <div class="field-group">
+          <label>
+            <span>End CTA Preview (Mobile-Friendly Card)</span>
+            <span id="ctaAiSourceBadge" style="font-size:10px; color:#2563eb; font-weight:700;">AI Context Ready</span>
+          </label>
+          <div class="cta-mini-preview" id="ctaAdminPreviewCard">
+            <div class="cta-mini-top">
+              <div class="cta-mini-pill">
+                <span>💬 COMMENT</span>
+                <span class="cta-mini-kw" id="ctaPreviewKw">CLOSURE</span>
+              </div>
+              <span class="cta-mini-status" id="ctaPreviewStatus">⚠️ Link Pending</span>
+            </div>
+            <div class="cta-mini-body" id="ctaPreviewBody"></div>
+          </div>
+          <div id="ctaReasoningText" style="font-size:11px; color:#64748b; line-height:1.4;"></div>
+        </div>
+
+        <!-- Keyword, Resource Selection & Link Mapping -->
+        <div class="field-group">
+          <label>Select Existing Resource / Video Mapping</label>
+          <select id="resourceLibrarySelect" onchange="onSelectResourceMapping(this.value)">
+            <option value="">-- Load Saved Mapping / Resource --</option>
+          </select>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 115px 1fr; gap:8px;">
+          <div class="field-group">
+            <label>Comment Word</label>
+            <input type="text" id="dmKeywordInput" value="CLOSURE" oninput="syncKeywordFromAutoDm(this.value)">
+          </div>
+          <div class="field-group">
+            <label>Mapped Resource Link (Drive / URL)</label>
+            <input type="text" id="dmDriveLinkInput" placeholder="https://drive.google.com/file/d/..." oninput="saveDriveLink(this.value)">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Promised Resource Description (What viewer receives)</label>
+          <input type="text" id="promisedResourceInput" placeholder="e.g. JavaScript Closures practical examples & PDF notes" oninput="refreshAutoDmPack()">
+        </div>
+
+        <div class="field-group">
+          <label>Optional Extra Text Info (Delivered in DM if no PDF link)</label>
+          <input type="text" id="resourceInfoInput" placeholder="Optional HR email list / career instructions..." oninput="refreshAutoDmPack()">
+        </div>
+
+        <div style="display:flex; gap:8px;">
+          <button class="btn-primary-full" type="button" onclick="saveCurrentCtaMapping()" style="flex:1;">
+            💾 Save Video ↔ CTA ↔ Resource Mapping
+          </button>
+        </div>
+
+        <button class="btn-primary-full" id="btnExportPdf" onclick="downloadTopicPdf()" style="background:#1e40af;">
+          📄 Generate &amp; Download Topic PDF (For Drive)
+        </button>
+
+        <div class="field-group">
+          <label>PDF Detailed Notes / Transcript Summary</label>
+          <textarea id="pdfNotesInput" style="min-height: 68px; font-family: inherit;" oninput="refreshAutoDmPack()">Closure happens when an inner function remembers variables from its outer lexical scope even after the parent function has finished executing. Ideal for private state, counters, and factory functions.</textarea>
+        </div>
+
+        <!-- Live Comment Automation Test Simulator -->
+        <div class="ai-card" style="padding:12px; gap:8px;">
+          <label style="font-size:12px; font-weight:800; color:#0f172a;">🤖 Test Comment Automation Trigger</label>
+          <div style="display:flex; gap:6px;">
+            <input type="text" id="simCommentInput" placeholder='Try commenting e.g. "CLOSURE" or "EMAIL please"'>
+            <button class="btn-soft" type="button" onclick="runCommentTriggerTest()" style="white-space:nowrap;">▶ Test</button>
+          </div>
+          <div class="sim-output-box" id="simResultBox"></div>
+        </div>
+
+        <div class="field-group">
+          <label>
+            <span>📸 Instagram Post / Reel Caption</span>
+            <button onclick="copyFieldText('igCaptionOut', this)" style="background:none;border:none;color:#2563eb;font-size:11px;font-weight:700;cursor:pointer;">📋 Copy</button>
+          </label>
+          <textarea id="igCaptionOut" readonly style="min-height: 82px; font-family: inherit; background:#f1f5f9;"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label>
+            <span>🤖 SuperProfile / Meta AutoDM Message</span>
+            <button onclick="copyFieldText('autoDmOut', this)" style="background:none;border:none;color:#2563eb;font-size:11px;font-weight:700;cursor:pointer;">📋 Copy</button>
+          </label>
+          <textarea id="autoDmOut" readonly style="min-height: 92px; font-family: inherit; background:#f1f5f9;"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label>
+            <span>💬 Public Comment Reply</span>
+            <button onclick="copyFieldText('publicReplyOut', this)" style="background:none;border:none;color:#2563eb;font-size:11px;font-weight:700;cursor:pointer;">📋 Copy</button>
+          </label>
+          <input type="text" id="publicReplyOut" readonly style="background:#f1f5f9;">
+        </div>
+
+        <div class="field-group">
+          <label>
+            <span>🗂️ Mapped Videos Registry</span>
+            <span id="mappingsCountBadge" style="font-size:10px; color:#64748b;">0 items</span>
+          </label>
+          <div class="mapping-list" id="ctaMappingsList"></div>
+        </div>
+      </div>
+
+      <!-- TAB 6: EXPORT QUEUE & TOOLS -->
+      <div class="tab-pane" id="tab-exports">
+        <div class="pane-header">
+          <div>
+            <div class="pane-title">Export &amp; Downloads</div>
+            <div class="pane-sub">Download Image, Video &amp; Topic PDF separately</div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <button class="btn-soft" style="width:100%; justify-content:flex-start;" onclick="downloadImage()">
+            🖼️ Direct Image Download (PNG)
+          </button>
+          <button class="btn-primary-full" onclick="downloadVideo()">
+            🎬 Video Download (MP4 / WebM)
+          </button>
+          <button class="btn-soft" style="width:100%; justify-content:flex-start;" onclick="downloadTopicPdf()">
+            📄 Topic PDF Download (For Drive)
+          </button>
+        </div>
+
+        <div class="field-group">
+          <label>Session Export History</label>
+          <div id="exportHistoryList" style="display:flex; flex-direction:column; gap:8px;">
+            <div style="font-size:12px; color:#94a3b8;">No exports yet in this session.</div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ZONE C: LIVE CENTER STAGE PREVIEW -->
+    <main class="dash-stage">
+      <div class="stage-top-bar">
+        <div class="mode-pills">
+          <button class="mode-pill-btn active" id="btnModeImage" onclick="setStageMode('image')">🖼️ Image</button>
+          <button class="mode-pill-btn" id="btnModeVideo" onclick="setStageMode('video')">🎬 Video Preview</button>
+          <button class="mode-pill-btn" id="btnModeCta" onclick="setStageMode('cta')">🎯 Preview End CTA</button>
+        </div>
+        <select id="videoSpeedSelect" title="Video Typing Speed" style="width:auto; padding:7px 12px; font-size:12px; font-weight:700; border-radius:10px; background:#ffffff; white-space:nowrap;">
+          <option value="1.35">🐢 Very Slow</option>
+          <option value="1.0" selected>✨ Smooth &amp; Readable</option>
+          <option value="0.72">⚡ Fast</option>
+        </select>
+        <span class="stage-size-pill" id="stageCtaStatusPill">⚠️ CTA Link Pending</span>
+      </div>
+
+      <div class="render-progress-bar" id="renderProgressBox">
+        <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700; color:#1e40af;">
+          <span id="renderStatusText">Preparing...</span>
+          <span id="renderPctText">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="renderProgressFill"></div>
+        </div>
+      </div>
+
+      <div class="viewport-frame" id="viewport">
+        <canvas id="video-preview-canvas" width="1080" height="1350"></canvas>
+
+        <div id="post-canvas">
+          <div class="ambient-glow-top"></div>
+          <div class="ambient-glow-bottom"></div>
+
+          <div class="c-header">
+            <div class="brand-pill">
+              <img src="./avatar.png" class="canvas-avatar-img" alt="CodeByTushu">
+              <span class="brand-handle">@codebytushu</span>
+            </div>
+            <div class="category-badge" id="canvasBadge">JAVASCRIPT</div>
+          </div>
+
+          <div class="c-title-section">
+            <h2 class="c-main-title" id="canvasTitle">What is Closure &amp; How Does It Work?</h2>
+            <p class="c-subtitle" id="canvasSubtitle">A function bundled with its lexical environment</p>
+          </div>
+
+          <div class="c-code-card">
+            <div class="c-code-bar">
+              <div class="mac-dots">
+                <div class="dot dot-red"></div>
+                <div class="dot dot-yellow"></div>
+                <div class="dot dot-green"></div>
+              </div>
+              <div class="c-file-tab" id="canvasFileTab">closure.js</div>
+            </div>
+            <div class="c-code-text" id="canvasCode"></div>
+          </div>
+
+          <div class="c-points-group" id="canvasPoints"></div>
+
+          <div class="c-footer">
+            <div class="c-footer-cta">
+              Follow <strong>@codebytushu</strong> for daily tips
+            </div>
+            <a href="https://youtube.com/@codebytushu" target="_blank" class="yt-hyperlink-pill" id="canvasYtLink">
+              <svg class="yt-icon-svg" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              <span>YouTube: @codebytushu</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="./themes-engine.js"></script>
+  <script src="./ai-engine.js"></script>
+  <script src="./video-engine.js"></script>
+  <script>
+    let currentTheme = null;
+    let calendarPresets = [];
+    let flatTopics = [];
+    let stopPreviewFn = null;
+    const exportLogs = [];
+
+    // =========================================
+    // TAB NAVIGATION
+    // =========================================
+    function switchTab(tabId, btnEl) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById(tabId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      const navBtn = btnEl || document.querySelector(`.nav-btn[data-tab="${tabId}"]`);
+      if (navBtn) navBtn.classList.add('active');
+    }
+
+    // =========================================
+    // UNLIMITED THEMES RENDERING & CUSTOMIZER
+    // =========================================
+    function renderThemesGrid() {
+      const allThemes = CodeByTushuThemes.getAllThemes();
+      document.getElementById('themeCountLabel').textContent = `${allThemes.length} themes active • Create unlimited`;
+
+      const grid = document.getElementById('themesGrid');
+      grid.innerHTML = '';
+
+      allThemes.forEach((t) => {
+        const isActive = currentTheme && currentTheme.id === t.id;
+        const item = document.createElement('div');
+        item.className = `theme-item ${isActive ? 'active' : ''}`;
+        item.onclick = () => selectTheme(t);
+
+        item.innerHTML = `
+          <div class="theme-swatch" style="background: ${t.canvasBg};">
+            <div class="theme-swatch-accent" style="background: ${t.accentPill};"></div>
+          </div>
+          <div class="theme-details">
+            <div class="theme-title">${t.name}</div>
+            <div class="theme-sub">${t.sub || 'Custom'}</div>
+          </div>
+        `;
+
+        if (t.custom) {
+          const delBtn = document.createElement('button');
+          delBtn.className = 'theme-delete-btn';
+          delBtn.textContent = '×';
+          delBtn.title = 'Delete custom theme';
+          delBtn.onclick = (e) => {
+            e.stopPropagation();
+            CodeByTushuThemes.deleteCustomTheme(t.id);
+            if (currentTheme && currentTheme.id === t.id) {
+              selectTheme(CodeByTushuThemes.getAllThemes()[0]);
+            } else {
+              renderThemesGrid();
+            }
+          };
+          item.appendChild(delBtn);
+        }
+
+        grid.appendChild(item);
+      });
+    }
+
+    function selectTheme(theme) {
+      currentTheme = theme;
+      const root = document.documentElement;
+      root.style.setProperty('--canvas-bg', theme.canvasBg);
+      root.style.setProperty('--canvas-card-bg', theme.cardBg);
+      root.style.setProperty('--canvas-card-border', theme.cardBorder);
+      root.style.setProperty('--canvas-shadow', theme.shadow);
+      root.style.setProperty('--canvas-title-color', theme.titleColor);
+      root.style.setProperty('--canvas-subtitle-color', theme.subtitleColor);
+      root.style.setProperty('--canvas-text', theme.textColor);
+      root.style.setProperty('--canvas-code-bg', theme.codeBg);
+      root.style.setProperty('--canvas-code-text', theme.codeText);
+      root.style.setProperty('--canvas-accent-pill', theme.accentPill);
+      root.style.setProperty('--canvas-accent-pill-text', theme.accentPillText);
+      root.style.setProperty('--canvas-tag-color', theme.tagColor);
+
+      renderThemesGrid();
+      refreshCanvas();
+    }
+
+    function toggleThemeBuilder() {
+      document.getElementById('customThemeBuilder').classList.toggle('open');
+    }
+
+    function previewCustomColors() {
+      const preview = CodeByTushuThemes.buildThemeObject({
+        id: 'live_custom_preview',
+        name: document.getElementById('customThemeName').value || 'Preview',
+        canvasBg: document.getElementById('cpBg').value,
+        cardBg: document.getElementById('cpCard').value,
+        titleColor: document.getElementById('cpTitle').value,
+        accentColor: document.getElementById('cpAccent').value,
+        codeBg: document.getElementById('cpCode').value
+      });
+      selectTheme(preview);
+    }
+
+    function saveNewCustomTheme() {
+      const saved = CodeByTushuThemes.addCustomTheme({
+        name: document.getElementById('customThemeName').value.trim() || `Custom #${Date.now() % 1000}`,
+        sub: 'Custom Theme',
+        canvasBg: document.getElementById('cpBg').value,
+        cardBg: document.getElementById('cpCard').value,
+        titleColor: document.getElementById('cpTitle').value,
+        accentColor: document.getElementById('cpAccent').value,
+        codeBg: document.getElementById('cpCode').value
+      });
+      document.getElementById('customThemeBuilder').classList.remove('open');
+      selectTheme(saved);
+    }
+
+    function applyRandomTheme(isDark) {
+      const harmony = CodeByTushuThemes.generateRandomHarmony(isDark);
+      document.getElementById('customThemeName').value = harmony.name;
+      document.getElementById('cpBg').value = harmony.canvasBg;
+      document.getElementById('cpCard').value = harmony.cardBg;
+      document.getElementById('cpTitle').value = harmony.titleColor;
+      document.getElementById('cpAccent').value = harmony.accentColor;
+      document.getElementById('cpCode').value = harmony.codeBg;
+
+      document.getElementById('customThemeBuilder').classList.add('open');
+      previewCustomColors();
+    }
+
+    // =========================================
+    // STAGE RENDERING, DYNAMIC CTA & STATE
+    // =========================================
+    let ctaEnabled = true;
+    let ctaMappingsCache = [];
+    let currentVideoMode = 'reel';
+    let currentReelScenes = null;
+    let currentPdfSections = [];
+
+    function onVideoFormatChanged(mode) {
+      currentVideoMode = mode === 'code' ? 'code' : 'reel';
+      const vp = document.getElementById('viewport');
+      if (vp) {
+        vp.classList.toggle('reel-mode', currentVideoMode === 'reel');
+      }
+      if (currentVideoMode === 'reel' && document.getElementById('video-preview-canvas').classList.contains('active')) {
+        setStageMode('video');
+      }
+    }
+
+    function getStageState() {
+      const resourceLink = (document.getElementById('dmDriveLinkInput')?.value || '').trim();
+      const resourceInfo = (document.getElementById('resourceInfoInput')?.value || '').trim();
+      const resourceConfigured = CodeByTushuAI.isValidResourceConfigured({ resourceLink, resourceInfo });
+      const ctaKeyword = CodeByTushuAI.normalizeKeyword(document.getElementById('ctaKeywordInput')?.value || 'NOTES') || 'NOTES';
+      const ctaText = (document.getElementById('ctaInput')?.value || '').trim();
+      return {
+        theme: currentTheme,
+        videoMode: currentVideoMode,
+        aspectRatio: currentVideoMode === 'reel' ? '9:16' : '4:5',
+        company: (document.getElementById('reelCompanyInput')?.value || '').trim(),
+        deadline: (document.getElementById('reelDeadlineInput')?.value || '').trim(),
+        reelScenes: currentReelScenes,
+        pdfSections: currentPdfSections,
+        tag: document.getElementById('tagInput').value,
+        fileName: document.getElementById('fileNameInput').value,
+        title: document.getElementById('titleInput').value,
+        subtitle: document.getElementById('subtitleInput').value,
+        code: document.getElementById('codeInput').value,
+        points: document.getElementById('pointsInput').value.split('\n').filter(p => p.trim()),
+        ctaEnabled,
+        ctaKeyword,
+        ctaText,
+        safeCtaText: CodeByTushuAI.SAFE_BRANDING_CTA,
+        promisedResource: (document.getElementById('promisedResourceInput')?.value || '').trim(),
+        resourceLink,
+        resourceInfo,
+        resourceConfigured,
+        reelUrl: (document.getElementById('reelUrlInput')?.value || '').trim(),
+        speedFactor: parseFloat(document.getElementById('videoSpeedSelect')?.value || '1.0')
+      };
+    }
+
+    function setCtaEnabled(enabled) {
+      ctaEnabled = Boolean(enabled);
+      const t1 = document.getElementById('ctaEnabledToggle');
+      const t2 = document.getElementById('ctaEnabledToggleAdmin');
+      if (t1) t1.checked = ctaEnabled;
+      if (t2) t2.checked = ctaEnabled;
+      refreshAutoDmPack();
+    }
+
+    function syncKeywordFromEditor(val) {
+      const kw = CodeByTushuAI.normalizeKeyword(val) || (val || '').toUpperCase();
+      document.getElementById('dmKeywordInput').value = kw;
+      refreshAutoDmPack();
+    }
+
+    function syncKeywordFromAutoDm(val) {
+      const kw = CodeByTushuAI.normalizeKeyword(val) || (val || '').toUpperCase();
+      document.getElementById('ctaKeywordInput').value = kw;
+      refreshAutoDmPack();
+    }
+
+    function onCtaMessageEdited() {
+      refreshAutoDmPack();
+    }
+
+    function refreshCtaStatusUI(s) {
+      const len = (s.ctaText || '').length;
+      const charMeta = document.getElementById('ctaCharMeta');
+      if (charMeta) {
+        charMeta.textContent = `${len} / 145 chars ${len > 145 ? '(Too long for mobile)' : '✓'}`;
+        charMeta.className = `cta-char-meta ${len > 145 ? 'warn' : ''}`;
+      }
+
+      const stagePill = document.getElementById('stageCtaStatusPill');
+      const adminBanner = document.getElementById('ctaResourceBanner');
+      const editorBanner = document.getElementById('editorCtaStatusBanner');
+      const previewCard = document.getElementById('ctaAdminPreviewCard');
+      const previewKw = document.getElementById('ctaPreviewKw');
+      const previewStatus = document.getElementById('ctaPreviewStatus');
+      const previewBody = document.getElementById('ctaPreviewBody');
+
+      if (previewKw) {
+        previewKw.textContent = s.ctaKeyword || 'NOTES';
+        previewKw.className = `cta-mini-kw ${s.resourceConfigured ? '' : 'pending'}`;
+      }
+      if (previewCard) {
+        previewCard.className = `cta-mini-preview ${s.resourceConfigured ? '' : 'pending-border'}`;
+      }
+      if (previewBody) {
+        previewBody.textContent = !s.ctaEnabled
+          ? 'Dynamic End CTA disabled — video will end cleanly without CTA overlay.'
+          : (s.ctaText || s.safeCtaText);
+      }
+
+      let bannerClass = 'ready';
+      let bannerHtml = '';
+      let pillText = '✅ CTA Ready';
+      let statusBadge = '📩 AUTO-DM ACTIVE';
+
+      if (!s.ctaEnabled) {
+        bannerClass = 'disabled';
+        pillText = '○ CTA Disabled';
+        statusBadge = '○ DISABLED';
+        bannerHtml = `<strong>CTA Disabled:</strong> Final video mein end CTA banner show nahi hoga. Toggle ON karke enable kar sakte hain.`;
+      } else if (!s.resourceConfigured) {
+        bannerClass = 'pending';
+        pillText = '⚠️ Resource Link Pending';
+        statusBadge = '⚠️ LINK PENDING';
+        bannerHtml = `<strong>⚠️ Resource configure karna pending hai!</strong> "${s.ctaKeyword}" ke liye koi valid Resource Link mapped nahi hai. Fake link generate nahi kiya gaya hai aur final exported video mein resource-delivery promise tab tak safe-mode par rahega jab tak aap neeche valid Resource Link add na karein.`;
+      } else {
+        bannerClass = 'ready';
+        pillText = `✅ CTA Active (${s.ctaKeyword})`;
+        statusBadge = '📩 AUTO-DM READY';
+        bannerHtml = `<strong>✅ Resource Mapped &amp; Ready:</strong> Viewer jab <strong>"${s.ctaKeyword}"</strong> comment karega toh configured resource automatically deliver hoga.`;
+      }
+
+      if (stagePill) stagePill.textContent = pillText;
+      if (previewStatus) previewStatus.textContent = statusBadge;
+      if (adminBanner) {
+        adminBanner.className = `cta-alert-banner ${bannerClass}`;
+        adminBanner.innerHTML = bannerHtml;
+      }
+      if (editorBanner) {
+        editorBanner.className = `cta-alert-banner ${bannerClass}`;
+        editorBanner.innerHTML = bannerHtml;
+      }
+    }
+
+    function refreshCanvas() {
+      const s = getStageState();
+      document.getElementById('canvasBadge').textContent = s.tag;
+      document.getElementById('canvasFileTab').textContent = s.fileName;
+      document.getElementById('canvasTitle').textContent = s.title;
+      document.getElementById('canvasSubtitle').textContent = s.subtitle;
+      document.getElementById('canvasCode').textContent = s.code;
+      document.getElementById('canvasYtLink').href = document.getElementById('youtubeInput').value;
+
+      const codeEl = document.getElementById('canvasCode');
+      const lines = s.code.split('\n').length;
+      if (lines > 10) {
+        codeEl.style.fontSize = '18px';
+        codeEl.style.lineHeight = '1.45';
+      } else if (lines > 7) {
+        codeEl.style.fontSize = '20px';
+        codeEl.style.lineHeight = '1.5';
+      } else {
+        codeEl.style.fontSize = '22px';
+        codeEl.style.lineHeight = '1.55';
+      }
+
+      const pointsContainer = document.getElementById('canvasPoints');
+      pointsContainer.innerHTML = '';
+      s.points.forEach(pt => {
+        const card = document.createElement('div');
+        card.className = 'c-point-pill';
+        card.innerHTML = `<div class="c-point-icon">✦</div><div class="c-point-text">${pt}</div>`;
+        pointsContainer.appendChild(card);
+      });
+      refreshAutoDmPack();
+    }
+
+    function saveDriveLink(val) {
+      localStorage.setItem('cbt_last_drive_link', val.trim());
+      refreshAutoDmPack();
+    }
+
+    function refreshAutoDmPack() {
+      const s = getStageState();
+      const keyword = document.getElementById('dmKeywordInput')?.value || s.ctaKeyword || 'NOTES';
+      const driveLink = document.getElementById('dmDriveLinkInput')?.value || '';
+      const resourceInfo = document.getElementById('resourceInfoInput')?.value || '';
+      const promisedResource = document.getElementById('promisedResourceInput')?.value || '';
+      const youtubeUrl = document.getElementById('youtubeInput')?.value || 'https://youtube.com/@codebytushu';
+      const pack = CodeByTushuAI.buildSuperProfilePack({
+        title: s.title,
+        subtitle: s.subtitle,
+        tag: s.tag,
+        keyword,
+        ctaText: s.ctaText,
+        ctaEnabled: s.ctaEnabled,
+        driveLink,
+        resourceInfo,
+        promisedResource,
+        youtubeUrl
+      });
+      const capEl = document.getElementById('igCaptionOut');
+      const dmEl = document.getElementById('autoDmOut');
+      const repEl = document.getElementById('publicReplyOut');
+      if (capEl) capEl.value = pack.igCaption;
+      if (dmEl) dmEl.value = pack.autoDmMessage;
+      if (repEl) repEl.value = pack.publicReply;
+      refreshCtaStatusUI(s);
+    }
+
+    async function regenerateDynamicCta() {
+      const s = getStageState();
+      const apiKey = document.getElementById('geminiKeyInput')?.value || '';
+      const notes = document.getElementById('pdfNotesInput')?.value || '';
+      const badge = document.getElementById('ctaAiSourceBadge');
+      if (badge) badge.textContent = '⏳ Analyzing video context...';
+
+      try {
+        const cta = await CodeByTushuAI.generateDynamicCta({
+          topic: document.getElementById('customTopicInput')?.value || s.title,
+          title: s.title,
+          subtitle: s.subtitle,
+          category: s.tag,
+          script: s.code,
+          transcript: notes,
+          discussedTopics: s.points,
+          reelUrl: s.reelUrl,
+          resourceLink: s.resourceLink,
+          resourceInfo: s.resourceInfo,
+          resourceTitle: s.promisedResource,
+          apiKey
+        });
+
+        document.getElementById('ctaKeywordInput').value = cta.ctaKeyword;
+        document.getElementById('dmKeywordInput').value = cta.ctaKeyword;
+        document.getElementById('ctaInput').value = cta.ctaText;
+        if (document.getElementById('promisedResourceInput')) {
+          document.getElementById('promisedResourceInput').value = cta.promisedResource || '';
+        }
+        if (document.getElementById('ctaReasoningText')) {
+          document.getElementById('ctaReasoningText').textContent = cta.reasoning || '';
+        }
+        if (badge) {
+          badge.textContent = cta.source === 'gemini' ? '✨ Gemini AI Analyzed' : '🧠 Context Analyzed';
+        }
+        refreshAutoDmPack();
+      } catch (err) {
+        if (badge) badge.textContent = '⚠️ CTA Error';
+        alert('CTA Generation Error: ' + err.message);
+      }
+    }
+
+    async function loadCtaMappingsRegistry() {
+      const res = await CodeByTushuAI.fetchCtaMappings();
+      ctaMappingsCache = res.mappings || [];
+
+      const select = document.getElementById('resourceLibrarySelect');
+      if (select) {
+        select.innerHTML = '<option value="">-- Load Saved Mapping / Resource --</option>';
+        ctaMappingsCache.forEach((m) => {
+          const opt = document.createElement('option');
+          opt.value = m.id;
+          const badge = m.status === 'active' ? '✅' : m.status === 'disabled' ? '○' : '⏳';
+          opt.textContent = `${badge} [${m.ctaKeyword}] ${m.videoTitle}`;
+          select.appendChild(opt);
+        });
+      }
+
+      const countEl = document.getElementById('mappingsCountBadge');
+      if (countEl) {
+        const pending = ctaMappingsCache.filter((m) => m.status === 'pending_resource').length;
+        countEl.textContent = `${ctaMappingsCache.length} mapped • ${pending} pending link`;
+      }
+
+      const listEl = document.getElementById('ctaMappingsList');
+      if (listEl) {
+        listEl.innerHTML = '';
+        ctaMappingsCache.slice(0, 25).forEach((m) => {
+          const item = document.createElement('div');
+          item.className = 'mapping-item';
+          item.onclick = () => onSelectResourceMapping(m.id);
+          const statusLabel = m.status === 'active' ? 'Ready' : m.status === 'disabled' ? 'Off' : 'Pending Link';
+          item.innerHTML = `
+            <div class="mapping-item-head">
+              <span class="mapping-kw-tag">${m.ctaKeyword}</span>
+              <span class="mapping-status-dot ${m.status}">${statusLabel}</span>
+            </div>
+            <div style="font-size:11.5px; font-weight:700; color:#0f172a;">${m.videoTitle}</div>
+            <div style="font-size:10.5px; color:#64748b; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${m.resourceLink || m.resourceInfo || 'Resource link pending'}</div>
+          `;
+          listEl.appendChild(item);
+        });
+      }
+    }
+
+    function onSelectResourceMapping(id) {
+      if (!id) return;
+      const found = ctaMappingsCache.find((m) => m.id === id);
+      if (!found) return;
+      document.getElementById('ctaKeywordInput').value = found.ctaKeyword || 'NOTES';
+      document.getElementById('dmKeywordInput').value = found.ctaKeyword || 'NOTES';
+      if (found.ctaText) document.getElementById('ctaInput').value = found.ctaText;
+      document.getElementById('dmDriveLinkInput').value = found.resourceLink || '';
+      if (document.getElementById('resourceInfoInput')) {
+        document.getElementById('resourceInfoInput').value = found.resourceInfo || '';
+      }
+      if (document.getElementById('promisedResourceInput')) {
+        document.getElementById('promisedResourceInput').value = found.promisedResource || '';
+      }
+      setCtaEnabled(found.ctaEnabled !== false);
+      refreshAutoDmPack();
+    }
+
+    async function saveCurrentCtaMapping() {
+      const s = getStageState();
+      const slug = getCleanSlug();
+      try {
+        const res = await CodeByTushuAI.saveCtaMapping({
+          id: slug,
+          postSlug: slug,
+          videoTitle: s.title,
+          category: s.tag,
+          reelUrl: s.reelUrl,
+          ctaEnabled: s.ctaEnabled,
+          ctaKeyword: s.ctaKeyword,
+          ctaText: s.ctaText,
+          promisedResource: s.promisedResource,
+          resourceLink: s.resourceLink,
+          resourceInfo: s.resourceInfo,
+          youtubeUrl: document.getElementById('youtubeInput')?.value || 'https://youtube.com/@codebytushu'
+        });
+        await loadCtaMappingsRegistry();
+      onVideoFormatChanged(document.getElementById('videoFormatSelect')?.value || 'reel');
+        refreshAutoDmPack();
+        if (res.notification) {
+          alert(res.notification);
+        } else {
+          setProgress(`✅ Saved mapping: "${s.ctaKeyword}" -> ${s.title}`, 100, true);
+          setTimeout(() => setProgress('', 0, false), 2200);
+        }
+      } catch (err) {
+        alert('Save Mapping Error: ' + err.message);
+      }
+    }
+
+    async function runCommentTriggerTest() {
+      const commentText = (document.getElementById('simCommentInput')?.value || '').trim();
+      const outBox = document.getElementById('simResultBox');
+      if (!commentText) {
+        alert('Type a sample viewer comment first (e.g. CLOSURE or EMAIL).');
+        return;
+      }
+      const res = await CodeByTushuAI.testCommentAutomation({ commentText });
+      outBox.classList.add('show');
+      if (res.delivered) {
+        outBox.textContent = `✅ TRIGGER MATCHED: "${res.keyword}" -> ${res.videoTitle}\n\n💬 Public Reply:\n${res.publicReply}\n\n📩 Auto-DM Sent:\n${res.dmMessage}`;
+      } else if (res.matched) {
+        outBox.textContent = `⚠️ KEYWORD MATCHED ("${res.keyword}") BUT BLOCKED (${res.reason}):\n${res.notification}`;
+      } else {
+        outBox.textContent = `ℹ️ No active trigger matched "${commentText}". Save a mapping with a valid Resource Link first!`;
+      }
+    }
+
+    function copyFieldText(elId, btnEl) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      navigator.clipboard.writeText(el.value).then(() => {
+        const orig = btnEl.textContent;
+        btnEl.textContent = '✅ Copied!';
+        setTimeout(() => { btnEl.textContent = orig; }, 1800);
+      });
+    }
+
+    // =========================================
+    // INIT, TOPICS BANK & AI GENERATOR
+    // =========================================
+    async function initDashboard() {
+      document.getElementById('geminiKeyInput').value = localStorage.getItem('cbt_gemini_key') || '';
+      document.getElementById('dmDriveLinkInput').value = localStorage.getItem('cbt_last_drive_link') || '';
+      if (!document.getElementById('ctaInput').value.trim()) {
+        document.getElementById('ctaInput').value = 'Agar aapko JavaScript Closures ke practical examples, detailed explanation aur implementation resources chahiye, toh comment mein "CLOSURE" likhein — main aapko complete resource link share kar dunga!';
+      }
+      if (document.getElementById('promisedResourceInput') && !document.getElementById('promisedResourceInput').value.trim()) {
+        document.getElementById('promisedResourceInput').value = 'JavaScript Closures practical examples, detailed explanation & PDF notes';
+      }
+      selectTheme(CodeByTushuThemes.getAllThemes()[0]);
+
+      const online = await CodeByTushuAI.checkServerHealth();
+      const statusEl = document.getElementById('dashServerStatus');
+      if (online) {
+        statusEl.textContent = '● MP4, AI & CTA Server Active';
+        statusEl.style.color = '#059669';
+      } else {
+        statusEl.textContent = '○ Static Mode (Run npm start for MP4)';
+        statusEl.style.color = '#d97706';
+      }
+
+      await loadCtaMappingsRegistry();
+      onVideoFormatChanged(document.getElementById('videoFormatSelect')?.value || 'reel');
+
+      const data = await CodeByTushuAI.loadAllTopics();
+      calendarPresets = data.calendarPresets || [];
+      flatTopics = data.flatTopicsList || [];
+
+      const select = document.getElementById('presetSelect');
+      if (calendarPresets.length > 0) {
+        const grp = document.createElement('optgroup');
+        grp.label = '⚡ Featured Ready Posts';
+        calendarPresets.forEach(item => {
+          const opt = document.createElement('option');
+          opt.value = `cal_${item.id}`;
+          opt.textContent = `${item.day}: ${item.title}`;
+          grp.appendChild(opt);
+        });
+        select.appendChild(grp);
+      }
+
+      const modulesMap = new Map();
+      flatTopics.forEach(t => {
+        if (!modulesMap.has(t.module)) modulesMap.set(t.module, []);
+        modulesMap.get(t.module).push(t);
+      });
+      modulesMap.forEach((items, modName) => {
+        const grp = document.createElement('optgroup');
+        grp.label = modName;
+        items.forEach(item => {
+          const opt = document.createElement('option');
+          opt.value = item.id;
+          opt.textContent = item.topic;
+          grp.appendChild(opt);
+        });
+        select.appendChild(grp);
+      });
+
+      renderTopicsExplorer();
+      refreshCanvas();
+    }
+
+    function renderTopicsExplorer() {
+      const q = (document.getElementById('topicSearchInput').value || '').toLowerCase().trim();
+      const cat = document.getElementById('topicFilterCat').value;
+      const listEl = document.getElementById('topicsExplorerList');
+      listEl.innerHTML = '';
+
+      const filtered = flatTopics.filter(t => {
+        const matchCat = cat === 'ALL' || t.category === cat;
+        const matchQ = !q || t.topic.toLowerCase().includes(q) || t.module.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      filtered.slice(0, 80).forEach(t => {
+        const row = document.createElement('div');
+        row.className = 'topic-row-card';
+        row.onclick = async () => {
+          document.getElementById('customTopicInput').value = t.topic;
+          document.getElementById('aiCategoryInput').value = t.category;
+          await runAiAutoGenerate();
+          switchTab('tab-ai');
+        };
+        row.innerHTML = `
+          <span class="topic-row-tag">${t.category}</span>
+          <span class="topic-row-text">${t.topic}</span>
+        `;
+        listEl.appendChild(row);
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div style="font-size:12px;color:#94a3b8;padding:12px;">No matching topics found.</div>';
+      }
+    }
+
+    function toggleGeminiKey() {
+      const panel = document.getElementById('geminiKeyPanel');
+      panel.style.display = panel.style.display === 'none' ? 'flex' : 'none';
+    }
+    function saveGeminiKey(val) {
+      localStorage.setItem('cbt_gemini_key', val.trim());
+    }
+
+    async function onTopicSelected(val) {
+      if (!val) return;
+      if (val.startsWith('cal_')) {
+        const id = val.replace('cal_', '');
+        const item = calendarPresets.find(p => String(p.id) === id);
+        if (item) {
+          document.getElementById('tagInput').value = item.category.toUpperCase();
+          document.getElementById('titleInput').value = item.title;
+          document.getElementById('subtitleInput').value = item.subtitle;
+          document.getElementById('codeInput').value = item.code;
+          document.getElementById('pointsInput').value = item.keyPoints.join('\n');
+          document.getElementById('customTopicInput').value = item.title;
+          const smartCta = CodeByTushuAI.generateTopicCta(item.title, item.category, item.title);
+          document.getElementById('ctaKeywordInput').value = smartCta.ctaKeyword;
+          document.getElementById('dmKeywordInput').value = smartCta.ctaKeyword;
+          document.getElementById('ctaInput').value = smartCta.ctaText;
+          refreshCanvas();
+        }
+        return;
+      }
+
+      const found = flatTopics.find(t => t.id === val);
+      if (found) {
+        document.getElementById('customTopicInput').value = found.topic;
+        document.getElementById('aiCategoryInput').value = found.category;
+        await runAiAutoGenerate();
+      }
+    }
+
+    async function runReelResearchAndBuild() {
+      const idea = document.getElementById('customTopicInput').value.trim();
+      const category = document.getElementById('aiCategoryInput').value;
+      const company = document.getElementById('reelCompanyInput')?.value.trim() || '';
+      const deadline = document.getElementById('reelDeadlineInput')?.value.trim() || '';
+      const reelUrl = document.getElementById('reelUrlInput')?.value.trim() || '';
+      const extraContext = document.getElementById('reelContentInput')?.value.trim() || '';
+      const resourceLink = document.getElementById('dmDriveLinkInput')?.value.trim() || '';
+      const resourceInfo = document.getElementById('resourceInfoInput')?.value.trim() || '';
+      const apiKey = document.getElementById('geminiKeyInput').value;
+
+      if (!idea && !extraContext) {
+        alert('Please enter your Reel idea, company/topic, or details first!');
+        return;
+      }
+
+      const btn = document.getElementById('btnReelResearch');
+      btn.disabled = true;
+      btn.textContent = '🔬 Researching & Building Reel Plan...';
+
+      try {
+        const plan = await CodeByTushuAI.researchReelIdea({
+          idea: idea || extraContext.split('\n')[0].slice(0, 65),
+          category,
+          company,
+          deadline,
+          reelUrl,
+          extraContext,
+          resourceLink,
+          resourceInfo,
+          apiKey
+        });
+
+        currentReelScenes = plan.scenes || null;
+        currentPdfSections = plan.pdfSections || [];
+
+        document.getElementById('videoFormatSelect').value = 'reel';
+        onVideoFormatChanged('reel');
+
+        document.getElementById('tagInput').value = plan.badge || category;
+        document.getElementById('titleInput').value = plan.title;
+        document.getElementById('subtitleInput').value = plan.subtitle || '';
+        const isCareerCat = /CAREER|JOB|VACANCY/i.test(category);
+        if (plan.code) {
+          document.getElementById('codeInput').value = plan.code;
+        } else if (isCareerCat) {
+          document.getElementById('codeInput').value = '';
+        } else {
+          try {
+            const codePost = await CodeByTushuAI.generateForTopic({
+              topic: plan.title || idea,
+              category,
+              apiKey,
+              script: extraContext
+            });
+            if (codePost && codePost.code) {
+              document.getElementById('codeInput').value = codePost.code;
+            }
+            if (codePost && codePost.fileName) {
+              document.getElementById('fileNameInput').value = codePost.fileName;
+            }
+          } catch (_) {}
+        }
+        const sceneItems = (plan.scenes && plan.scenes[1] && plan.scenes[1].items) || [];
+        document.getElementById('pointsInput').value = sceneItems.slice(0, 3).join('\n');
+        document.getElementById('pdfNotesInput').value = plan.notes || '';
+
+        if (plan.cta) {
+          document.getElementById('ctaKeywordInput').value = plan.cta.ctaKeyword;
+          document.getElementById('dmKeywordInput').value = plan.cta.ctaKeyword;
+          document.getElementById('ctaInput').value = plan.cta.ctaText;
+          if (document.getElementById('promisedResourceInput')) {
+            document.getElementById('promisedResourceInput').value = plan.cta.promisedResource || '';
+          }
+          if (document.getElementById('ctaReasoningText')) {
+            document.getElementById('ctaReasoningText').textContent = plan.cta.reasoning || '';
+          }
+        }
+
+        // Render Research + Creative Angles + Spoken Script panel
+        const resBox = document.getElementById('reelResearchBox');
+        const resList = document.getElementById('reelResearchList');
+        const creList = document.getElementById('reelCreativeList');
+        const scriptOut = document.getElementById('reelScriptOut');
+        if (resList) {
+          resList.innerHTML = (plan.researchPoints || []).map(p => `<li>${p}</li>`).join('');
+        }
+        if (creList) {
+          creList.innerHTML = (plan.creativeAngles || []).map(c => `<li>${c}</li>`).join('');
+        }
+        if (scriptOut) {
+          scriptOut.value = plan.spokenScript || '';
+        }
+        if (resBox) resBox.classList.add('show');
+
+        refreshCanvas();
+        await setStageMode('video');
+      } catch (err) {
+        alert('Reel Research Error: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔬 Research & Build Original Reel + PDF';
+      }
+    }
+
+    async function runAiAutoGenerate() {
+      const customTopic = document.getElementById('customTopicInput').value.trim();
+      const category = document.getElementById('aiCategoryInput').value;
+      const apiKey = document.getElementById('geminiKeyInput').value;
+      const reelUrl = document.getElementById('reelUrlInput')?.value.trim() || '';
+      const reelContent = document.getElementById('reelContentInput')?.value.trim() || '';
+      const resourceLink = document.getElementById('dmDriveLinkInput')?.value.trim() || '';
+      const resourceInfo = document.getElementById('resourceInfoInput')?.value.trim() || '';
+
+      if (!customTopic && !reelContent) {
+        alert('Please select a topic, type a custom topic, or paste reel script/content first!');
+        return;
+      }
+
+      const effectiveTopic = customTopic || reelContent.split('\n')[0].slice(0, 60);
+      const btn = document.getElementById('btnAiGenerate');
+      btn.disabled = true;
+      btn.textContent = '⏳ Generating Post, Video & Dynamic CTA...';
+
+      try {
+        const result = await CodeByTushuAI.generateForTopic({
+          topic: effectiveTopic,
+          category,
+          apiKey,
+          script: reelContent,
+          transcript: reelContent,
+          reelUrl,
+          resourceLink,
+          resourceInfo
+        });
+
+        currentReelScenes = null;
+        currentPdfSections = (Array.isArray(result.pdfSections) && result.pdfSections.length > 0)
+          ? result.pdfSections
+          : CodeByTushuAI.buildDeepTopicPdfSections({
+              title: result.title,
+              subtitle: result.subtitle,
+              tag: result.tag || category,
+              code: result.code,
+              keyPoints: result.keyPoints,
+              notes: result.notes
+            });
+        document.getElementById('tagInput').value = result.tag || category;
+        document.getElementById('fileNameInput').value = result.fileName || 'script.js';
+        document.getElementById('titleInput').value = result.title;
+        document.getElementById('subtitleInput').value = result.subtitle;
+        document.getElementById('codeInput').value = result.code;
+        document.getElementById('pointsInput').value = (result.keyPoints || []).join('\n');
+        if (result.notes) {
+          document.getElementById('pdfNotesInput').value = result.notes;
+        }
+        if (result.ctaKeyword) {
+          document.getElementById('ctaKeywordInput').value = result.ctaKeyword.toUpperCase();
+          document.getElementById('dmKeywordInput').value = result.ctaKeyword.toUpperCase();
+        }
+        if (result.ctaText) {
+          document.getElementById('ctaInput').value = result.ctaText;
+        }
+        if (document.getElementById('promisedResourceInput') && result.promisedResource) {
+          document.getElementById('promisedResourceInput').value = result.promisedResource;
+        }
+        if (document.getElementById('ctaReasoningText') && result.ctaReasoning) {
+          document.getElementById('ctaReasoningText').textContent = result.ctaReasoning;
+        }
+        if (document.getElementById('ctaAiSourceBadge')) {
+          document.getElementById('ctaAiSourceBadge').textContent = result.source === 'gemini' ? '✨ Gemini AI Analyzed' : '🧠 Context Analyzed';
+        }
+        refreshCanvas();
+      } catch (err) {
+        alert('AI Generation Error: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '⚡ AI Generate Post & Video';
+      }
+    }
+
+    // =========================================
+    // STAGE MODE & EXPORT FUNCTIONS
+    // =========================================
+    async function setStageMode(mode) {
+      const previewCanvas = document.getElementById('video-preview-canvas');
+      const btnImg = document.getElementById('btnModeImage');
+      const btnVid = document.getElementById('btnModeVideo');
+      const btnCta = document.getElementById('btnModeCta');
+
+      if (stopPreviewFn) {
+        stopPreviewFn();
+        stopPreviewFn = null;
+      }
+
+      if (mode === 'image') {
+        previewCanvas.classList.remove('active');
+        btnImg.classList.add('active');
+        btnVid.classList.remove('active');
+        if (btnCta) btnCta.classList.remove('active');
+        setProgress('', 0, false);
+        return;
+      }
+
+      btnImg.classList.remove('active');
+      previewCanvas.classList.add('active');
+
+      if (mode === 'cta') {
+        btnVid.classList.remove('active');
+        if (btnCta) btnCta.classList.add('active');
+        stopPreviewFn = await CodeByTushuVideo.previewEndCta(
+          previewCanvas,
+          getStageState(),
+          (pct) => {
+            setProgress('🎯 Previewing Final Video End CTA...', pct, true);
+          },
+          () => {
+            setTimeout(() => {
+              if (stopPreviewFn) {
+                stopPreviewFn = null;
+                setStageMode('image');
+              }
+            }, 1200);
+          },
+          { previewCtaDraft: true }
+        );
+        return;
+      }
+
+      btnVid.classList.add('active');
+      if (btnCta) btnCta.classList.remove('active');
+
+      stopPreviewFn = await CodeByTushuVideo.previewAnimation(
+        previewCanvas,
+        getStageState(),
+        (pct) => {
+          setProgress('▶ Playing Animated Video Preview...', pct, true);
+        },
+        () => {
+          setTimeout(() => {
+            if (stopPreviewFn) {
+              stopPreviewFn = null;
+              setStageMode('image');
+            }
+          }, 900);
+        }
+      );
+    }
+
+    function setProgress(text, pct, active) {
+      const box = document.getElementById('renderProgressBox');
+      if (!active) {
+        box.classList.remove('active');
+        return;
+      }
+      box.classList.add('active');
+      document.getElementById('renderStatusText').textContent = text;
+      document.getElementById('renderPctText').textContent = `${pct}%`;
+      document.getElementById('renderProgressFill').style.width = `${pct}%`;
+    }
+
+    function logExport(type, filename, blob) {
+      const downloadUrl = blob ? URL.createObjectURL(blob) : null;
+      exportLogs.unshift({ type, filename, downloadUrl, time: new Date().toLocaleTimeString() });
+      const list = document.getElementById('exportHistoryList');
+      list.innerHTML = '';
+      exportLogs.slice(0, 12).forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'export-history-item';
+        const saveLink = item.downloadUrl
+          ? `<a href="${item.downloadUrl}" download="${item.filename}" style="color:#2563eb; font-weight:700; text-decoration:none; margin-left:8px;">⬇️ Save</a>`
+          : '';
+        row.innerHTML = `<span><strong>${item.type}</strong> • ${item.filename}${saveLink}</span><span style="color:#64748b;">${item.time}</span>`;
+        list.appendChild(row);
+      });
+    }
+
+    function toggleDropdown() {
+      document.getElementById('downloadDropdown').classList.toggle('show');
+    }
+    window.onclick = function (e) {
+      if (!e.target.closest('.download-dropdown-wrap')) {
+        document.getElementById('downloadDropdown').classList.remove('show');
+      }
+    };
+
+    function getCleanSlug() {
+      return document.getElementById('titleInput').value
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 45) || 'post';
+    }
+
+    async function downloadImage() {
+      document.getElementById('downloadDropdown').classList.remove('show');
+      const slug = getCleanSlug();
+      const s = getStageState();
+
+      try {
+        setProgress('🖼️ Exporting 4:5 HD Image (PNG)...', 45, true);
+        const res = await CodeByTushuVideo.exportPng(s, slug);
+        logExport('🖼️ PNG', res.filename, res.blob);
+        setProgress(`✅ Image Downloaded (${res.filename})!`, 100, true);
+        setTimeout(() => setProgress('', 0, false), 2800);
+        return res;
+      } catch (err) {
+        setProgress('', 0, false);
+        alert('Download error: ' + err.message);
+        return null;
+      }
+    }
+
+    async function downloadVideo() {
+      document.getElementById('downloadDropdown').classList.remove('show');
+      const slug = getCleanSlug();
+      const s = getStageState();
+      if (s.ctaEnabled && !s.resourceConfigured) {
+        const proceed = confirm(
+          `⚠️ Resource link configure karna pending hai ("${s.ctaKeyword}").\n\n` +
+          `Fake link generate nahi kiya gaya hai, isliye final video mein resource-delivery promise ki jagah safe Branding CTA ("Save & Follow @codebytushu") render hoga.\n\n` +
+          `OK dabakar export karein, ya Cancel karke pehle "🎯 CTA & AutoDM" tab mein Resource Link add karein.`
+        );
+        if (!proceed) {
+          switchTab('tab-autodm');
+          return null;
+        }
+      }
+      try {
+        const res = await CodeByTushuVideo.exportVideo(
+          s,
+          slug,
+          (msg, pct) => setProgress(msg, pct, true)
+        );
+        await CodeByTushuAI.saveReadyPostBundle({
+          slug,
+          metadata: {
+            title: s.title,
+            subtitle: s.subtitle,
+            category: s.tag,
+            reelUrl: s.reelUrl,
+            ctaEnabled: s.ctaEnabled,
+            ctaKeyword: s.ctaKeyword,
+            ctaText: s.resourceConfigured ? s.ctaText : s.safeCtaText,
+            promisedResource: s.promisedResource,
+            resourceLink: s.resourceLink,
+            resourceConfigured: s.resourceConfigured,
+            igCaption: document.getElementById('igCaptionOut')?.value || '',
+            autoDmMessage: document.getElementById('autoDmOut')?.value || '',
+            publicReply: document.getElementById('publicReplyOut')?.value || ''
+          }
+        });
+        logExport(`🎬 ${res.ext.toUpperCase()}`, res.filename, res.blob);
+        setTimeout(() => setProgress('', 0, false), 3000);
+        return res;
+      } catch (err) {
+        setProgress('', 0, false);
+        alert('Video Export Error: ' + err.message);
+        return null;
+      }
+    }
+
+    async function downloadTopicPdf() {
+      document.getElementById('downloadDropdown').classList.remove('show');
+      const s = getStageState();
+      const slug = getCleanSlug();
+      const btn = document.getElementById('btnExportPdf');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ Generating A4 PDF...'; }
+      setProgress('📄 Generating Branded Deep-Research PDF...', 45, true);
+
+      try {
+        const res = await CodeByTushuAI.exportPdf({
+          title: s.title,
+          subtitle: s.subtitle,
+          tag: s.tag,
+          company: s.company,
+          deadline: s.deadline,
+          fileName: s.fileName,
+          code: s.code,
+          keyPoints: s.points,
+          pdfSections: s.pdfSections,
+          notes: document.getElementById('pdfNotesInput').value,
+          youtubeUrl: document.getElementById('youtubeInput').value,
+          slug
+        });
+        if (Array.isArray(res.pdfSections) && res.pdfSections.length > 0) {
+          currentPdfSections = res.pdfSections;
+        }
+        logExport('📄 PDF', res.filename, res.blob);
+        setProgress(`✅ Topic PDF Downloaded (${res.filename})!`, 100, true);
+        setTimeout(() => setProgress('', 0, false), 3000);
+        return res;
+      } catch (err) {
+        setProgress('', 0, false);
+        alert('PDF Export Error: ' + err.message);
+        return null;
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '📄 Generate & Download Topic PDF (For Drive)'; }
+      }
+    }
+
+    initDashboard();
+  </script>
+</body>
+</html>

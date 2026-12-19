@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.js" },
+    { "source": "/tracker", "destination": "/templates/tracker.html" },
+    { "source": "/admin", "destination": "/templates/tracker.html" },
+    { "source": "/", "destination": "/templates/tracker.html" }
+  ]
+}

@@ -1,0 +1,23 @@
+Post_No,Scheduled_Date,Day,Format,Category,Topic_Title,Theme_Used,CTA_Keyword,Drive_PDF_Link,SuperProfile_AutoDM,IG_Status,Likes,Comments,Saves,DMs_Sent,Notes
+1-39,Before Nov 2026,Archive,Image/Carousel,Web Dev / LeetCode,First 39 Foundational Posts (Archive),Legacy Dark,CODE,,N/A,Published,0,0,0,0,Baseline archive on @codebytushu
+40,Nov 2026,Archive,Image,JavaScript,Infinity / -Infinity Special Numeric Values,Light Sheet,CODE,,N/A,Published,0,0,0,0,Visible on profile grid
+41,Nov 2026,Archive,Image,JavaScript,JavaScript Arithmetic Operators,Legacy Dark,CODE,,N/A,Published,0,0,0,0,Visible on profile grid
+42,Nov 2026,Archive,Image,JavaScript,Quick JavaScript Fact (Assignment Operators),Legacy Dark,CODE,,N/A,Published,0,0,0,0,Visible on profile grid
+43,Nov 2026,Archive,Image,JavaScript,JavaScript Comparison Operators,Legacy Dark,CODE,,N/A,Published,0,0,0,0,Visible on profile grid
+44,Nov 2026,Archive,Image,JavaScript,JavaScript Logical Operators,Legacy Dark,CODE,,Enabled,Published,0,0,0,1,First SuperProfile AutoDM active!
+45,2026-12-07,Monday,Image + Video,JavaScript,What is Closure & How Does It Work?,Mindly Ivory,CLOSURE,Paste_Drive_Link_Here,Pending Link,Ready in output/,0,0,0,0,PNG + PDF generated in output/
+46,2026-12-08,Tuesday,Video (MP4),DSA / LeetCode,LeetCode #1: Two Sum (Optimal Hash Map),Mindly Ivory,DSA,Paste_Drive_Link_Here,Pending Setup,Planned,0,0,0,0,Animated typing video + PDF notes
+47,2026-12-09,Wednesday,Image (PNG),CSS3,Modern CSS: Center Anything in 2 Lines,Warm Cashmere,CSS,Paste_Drive_Link_Here,Pending Setup,Planned,0,0,0,0,Quick bookmarkable cheat sheet
+48,2026-12-10,Thursday,Video (MP4),React.js,React useEffect Cleanup Best Practice,Nordic Slate,REACT,Paste_Drive_Link_Here,Pending Setup,Planned,0,0,0,0,Animated code reel
+49,2026-12-11,Friday,Video (MP4),Career / Jobs,Top Tech Companies HR Email IDs & Apply List,Obsidian Noir,EMAIL,Paste_Drive_Link_Here,Pending Setup,Planned,0,0,0,0,High-DM lead magnet post
+50,2026-12-12,Saturday,Image (PNG),Quiz,Guess The Output: JavaScript Scope (var vs let),Mindly Ivory,CODE,Paste_Drive_Link_Here,Pending Setup,Planned,0,0,0,0,Engagement & comment booster
+51,2026-12-14,Monday,Image + Video,JavaScript,JavaScript Nullish Coalescing (??) vs OR (||),Mindly Ivory,CODE,Paste_Drive_Link_Here,Pending Setup,Planned,0,0,0,0,In content-calendar.json
+52,2026-12-15,Tuesday,Video (MP4),JavaScript,JavaScript Event Loop & Microtask Queue,Linear Dark,ASYNC,Paste_Drive_Link_Here,Pending Setup,Planned,0,0,0,0,Interview favorite
+53,2026-12-16,Wednesday,Image (PNG),JavaScript,Difference Between == and === in JavaScript,Warm Cashmere,CODE,Paste_Drive_Link_Here,Pending Setup,Planned,0,0,0,0,JS Basics Q20
+54,2026-12-17,Thursday,Video (MP4),JavaScript,Debouncing vs Throttling in JavaScript,Nordic Slate,DEBOUNCE,Paste_Drive_Link_Here,Pending Setup,Planned,0,0,0,0,Frontend performance tip
+55,2026-12-18,Friday,Video (MP4),Node.js,Express.js Middleware Pipeline Explained,Obsidian Noir,NODE,Paste_Drive_Link_Here,Pending Setup,Planned,0,0,0,0,Backend series launch
+56,2026-12-19,Saturday,Image (PNG),JavaScript,Difference Between map() and forEach(),Sunset Rose,CODE,Paste_Drive_Link_Here,Pending Setup,Planned,0,0,0,0,Arrays Section 3
+57,2026-12-21,Monday,Image (PNG),JavaScript,var vs let vs const in JavaScript,Mindly Ivory,HOISTING,Paste_Drive_Link_Here,Pending Setup,Planned,0,0,0,0,JS Basics Q6
+58,2026-12-22,Tuesday,Video (MP4),DSA / LeetCode,LeetCode #217: Contains Duplicate in 1 Line,Linear Dark,DSA,Paste_Drive_Link_Here,Pending Setup,Planned,0,0,0,0,1-liner Set trick
+59,2026-12-23,Wednesday,Image (PNG),HTML5,Why Semantic HTML5 Matters for SEO,Warm Cashmere,HTML,Paste_Drive_Link_Here,Pending Setup,Planned,0,0,0,0,HTML5 Module #2
+60,2026-12-25,Friday,Video (MP4),Career / Jobs,ATS-Friendly Developer Resume + Cold Email Kit,Mindly Ivory,RESUME,Paste_Drive_Link_Here,Pending Setup,Planned,0,0,0,0,Year-End Job Prep Special

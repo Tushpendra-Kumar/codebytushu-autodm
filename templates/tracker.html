@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="/templates/manifest.json">
+  <link rel="apple-touch-icon" href="/templates/avatar.png">
+  <title>CodeByTushu — Admin &amp; AutoDM Studio</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --bg-gradient: radial-gradient(circle at 12% 10%, #ffffff 0%, #f5f5f7 45%, #ebebef 100%);
+      --glass: rgba(255, 255, 255, 0.78);
+      --glass-strong: rgba(255, 255, 255, 0.92);
+      --glass-subtle: rgba(255, 255, 255, 0.56);
+      --border: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.16);
+      --text: #000000;
+      --text-soft: #1d1d1f;
+      --muted: #6e6e73;
+      --shadow: 0 10px 32px rgba(0, 0, 0, 0.06);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.48;
+      min-height: 100vh;
+      padding: 18px 20px 92px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.18); border-radius: 999px; }
+
+    .glass {
+      background: var(--glass);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+    }
+
+    /* Login Gate */
+    .login-wrap {
+      min-height: calc(100vh - 40px);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .login-card { width: 100%; max-width: 400px; padding: 32px 26px; text-align: center; }
+    .login-avatar {
+      width: 64px; height: 64px; border-radius: 18px; object-fit: cover;
+      border: 1px solid var(--border-strong); margin-bottom: 14px; box-shadow: var(--shadow-sm);
+    }
+    .login-card h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.025em; }
+    .login-card p { font-size: 13px; color: var(--muted); margin: 6px 0 22px; }
+    .login-err {
+      display: none; font-size: 12px; font-weight: 600; color: #000;
+      background: rgba(0, 0, 0, 0.06); border: 1px dashed rgba(0, 0, 0, 0.35);
+      border-radius: 12px; padding: 9px 12px; margin-bottom: 14px; text-align: left;
+    }
+
+    .container { max-width: 1320px; margin: 0 auto; display: none; }
+    .container.visible { display: block; }
+
+    /* Compact Apple App Header: Left 3-line | Center CodeByTushu | Right Notification Bell */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 10px 14px; margin-bottom: 14px;
+      position: sticky; top: 10px; z-index: 800;
+    }
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 12px; position: relative;
+      background: var(--glass-strong); border: 1px solid var(--border);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; color: #000; flex-shrink: 0; box-shadow: var(--shadow-sm);
+      transition: 0.15s ease;
+    }
+    .icon-btn:hover { background: #fff; border-color: #000; }
+    .notif-dot {
+      position: absolute; top: 6px; right: 7px; min-width: 15px; height: 15px;
+      padding: 0 4px; border-radius: 999px; background: #000; color: #fff;
+      font-size: 9px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+      border: 1.5px solid #fff;
+    }
+    .center-brand {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 17px; font-weight: 800; letter-spacing: -0.03em; color: #000;
+    }
+    .center-brand img {
+      width: 24px; height: 24px; border-radius: 7px; object-fit: cover; border: 1px solid var(--border-strong);
+    }
+
+    /* Hero Greeting + Goal Progress Bar (Reference-inspired, B&W Glass) */
+    .hero-block { margin-bottom: 14px; }
+    .hero-title { font-size: 21px; font-weight: 800; letter-spacing: -0.03em; color: #000; line-height: 1.2; }
+    .hero-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; margin-bottom: 12px; }
+    .goal-card {
+      padding: 12px 14px; margin-bottom: 14px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .goal-icon {
+      width: 36px; height: 36px; border-radius: 11px; background: #000; color: #fff;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .goal-body { flex: 1; min-width: 0; }
+    .goal-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    .goal-track { width: 100%; height: 6px; background: rgba(0, 0, 0, 0.08); border-radius: 999px; overflow: hidden; }
+    .goal-fill { height: 100%; background: #000; border-radius: 999px; transition: width 0.35s ease; }
+
+    /* 3-Column Progress Ring Cards */
+    .section-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .section-row h2 { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; }
+    .ring-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px;
+    }
+    .ring-card {
+      padding: 12px 10px; text-align: center; cursor: pointer; transition: 0.16s ease;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .ring-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .ring-card .rc-title { font-size: 12px; font-weight: 700; color: #000; margin-top: 6px; }
+    .ring-card .rc-sub { font-size: 10px; color: var(--muted); margin-bottom: 8px; }
+    .ring-wrap { position: relative; width: 56px; height: 56px; margin: 2px auto 8px; }
+    .ring-wrap svg { transform: rotate(-90deg); width: 56px; height: 56px; }
+    .ring-bg { fill: none; stroke: rgba(0, 0, 0, 0.08); stroke-width: 5; }
+    .ring-fg { fill: none; stroke: #000; stroke-width: 5; stroke-linecap: round; transition: stroke-dashoffset 0.4s ease; }
+    .ring-val {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 800; color: #000; font-variant-numeric: tabular-nums;
+    }
+    .rc-pill {
+      font-size: 10.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: rgba(0, 0, 0, 0.06); color: #000; border: none; cursor: pointer;
+    }
+    .kw-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .kw-chip {
+      font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: rgba(0, 0, 0, 0.05); border: 1px solid var(--border);
+      color: #000; cursor: pointer; transition: 0.14s ease;
+    }
+    .kw-chip:hover { background: #000; color: #fff; border-color: #000; }
+
+    .status-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #000; display: inline-block;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px;
+      border-radius: 999px; font-size: 11px; font-weight: 700;
+      border: 1px solid var(--border-strong); background: var(--glass-strong); color: #000;
+      white-space: nowrap;
+    }
+    .pill.live { background: #000; color: #fff; border-color: #000; }
+    .pill.live .status-dot { background: #fff; }
+
+    .btn {
+      background: var(--glass-strong); color: #000; border: 1px solid var(--border-strong);
+      padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.16s ease; white-space: nowrap; flex-shrink: 0; box-shadow: var(--shadow-sm);
+    }
+    .btn:hover { background: #ffffff; border-color: #000; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn.primary { background: #000000; border-color: #000000; color: #ffffff; }
+    .btn.primary:hover { background: #1d1d1f; border-color: #1d1d1f; }
+    .btn.sm { padding: 5px 11px; font-size: 11px; }
+
+    /* Desktop Segmented Tabs (mirrors the 4 Bottom Boards) */
+    .desktop-tabs {
+      display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px;
+      background: rgba(0, 0, 0, 0.05); border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .seg-btn {
+      border: none; background: transparent; color: var(--muted);
+      padding: 7px 16px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      cursor: pointer; transition: 0.15s ease; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .seg-btn:hover { color: #000; }
+    .seg-btn.active { background: #000; color: #fff; box-shadow: var(--shadow-sm); }
+    .badge-count {
+      font-size: 10px; padding: 1px 6px; border-radius: 999px;
+      background: rgba(0, 0, 0, 0.1); color: #000;
+    }
+    .seg-btn.active .badge-count { background: rgba(255, 255, 255, 0.22); color: #fff; }
+
+    /* Boards */
+    .board { display: none; animation: fadeIn 0.2s ease; }
+    .board.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 920px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    /* KPI 2x2 / 4-col Strip (Compact Apple Health-style tiles) */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 10px; margin-bottom: 14px;
+    }
+    @media (max-width: 768px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; } }
+    .kpi { padding: 12px 14px; }
+    .kpi .label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+    .kpi .val { font-size: 23px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; margin-top: 2px; color: #000; line-height: 1.15; }
+    .kpi .sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+
+    .card { padding: 16px 18px; margin-bottom: 14px; }
+    .card-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 12px;
+    }
+    .card-head h2 { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; color: #000; }
+
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 600px) { .form-grid-2 { grid-template-columns: 1fr; gap: 0; } }
+
+    .form-group { margin-bottom: 11px; text-align: left; }
+    .form-group label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input[type="text"], input[type="email"], input[type="password"], input[type="url"], select, textarea {
+      width: 100%; background: rgba(255, 255, 255, 0.92); color: #000;
+      border: 1px solid var(--border-strong); padding: 9px 12px; border-radius: 11px;
+      font-size: 13.5px; font-family: inherit; transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input::placeholder, textarea::placeholder { color: rgba(0, 0, 0, 0.36); font-size: 12.5px; }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: #000; background: #fff; box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06);
+    }
+
+    .pass-wrap { position: relative; display: flex; align-items: center; }
+    .pass-wrap input { padding-right: 58px; }
+    .pass-toggle {
+      position: absolute; right: 8px; background: rgba(0, 0, 0, 0.06); color: #000;
+      border: none; border-radius: 8px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .input-row { display: flex; gap: 8px; align-items: center; }
+    .input-row input { flex: 1; }
+
+    .drive-box {
+      background: rgba(0, 0, 0, 0.03); border: 1px dashed var(--border-strong);
+      border-radius: 14px; padding: 12px; margin-bottom: 12px;
+    }
+    .drive-box-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 9px;
+    }
+    .drive-box-head span { font-size: 12px; font-weight: 600; color: #000; }
+
+    .webhook-bar {
+      display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center;
+      background: rgba(0, 0, 0, 0.035); padding: 10px 12px; border-radius: 12px;
+      border: 1px solid var(--border); margin-bottom: 12px;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; word-break: break-all; color: #000; }
+    .meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; font-size: 12px; }
+    .meta-item { background: var(--glass-subtle); padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); }
+    .meta-item span { display: block; color: var(--muted); font-size: 11px; }
+    .meta-item strong { font-size: 13px; color: #000; }
+
+    .filters { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .filter-btn {
+      background: rgba(0, 0, 0, 0.04); color: var(--muted); border: 1px solid transparent;
+      padding: 5px 11px; border-radius: 999px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .filter-btn.active { background: #000; color: #fff; }
+
+    .feed { display: flex; flex-direction: column; gap: 10px; max-height: 520px; overflow-y: auto; padding-right: 4px; }
+    .evt {
+      background: var(--glass-strong); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 14px; box-shadow: var(--shadow-sm);
+    }
+    .evt-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .evt-user { font-weight: 700; font-size: 13px; color: #000; }
+    .evt-comment { font-size: 13px; color: var(--text-soft); margin-bottom: 8px; background: rgba(0, 0, 0, 0.035); padding: 8px 10px; border-radius: 10px; }
+    .evt-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: var(--muted); align-items: center; }
+
+    .tag {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700;
+      white-space: nowrap; border: 1px solid var(--border-strong);
+    }
+    .tag.sent { background: #000; color: #fff; border-color: #000; }
+    .tag.dry_run { background: rgba(0, 0, 0, 0.07); color: #000; }
+    .tag.failed { background: #fff; color: #000; border-color: #000; border-style: dashed; }
+    .tag.ignored { background: transparent; color: var(--muted); border-color: var(--border); }
+    .tag.kw { background: #fff; color: #000; border-color: #000; }
+
+    .rules-list { display: flex; flex-direction: column; gap: 8px; max-height: 480px; overflow-y: auto; padding-right: 4px; }
+    .rule-item {
+      background: var(--glass-strong); border: 1px solid var(--border); border-radius: 14px;
+      padding: 11px 13px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .rule-info { min-width: 0; flex: 1; }
+    .rule-title { font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; color: #000; }
+    .rule-sub { font-size: 11px; color: var(--muted); margin-top: 3px; word-break: break-word; }
+    .rule-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .empty { text-align: center; padding: 32px 10px; color: var(--muted); font-size: 13px; }
+
+    /* Left Slide-Out Glass Drawer */
+    .drawer-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 1100;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed; top: 12px; bottom: 12px; left: 12px; width: 300px; max-width: calc(100vw - 24px);
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: saturate(180%) blur(28px);
+      -webkit-backdrop-filter: saturate(180%) blur(28px);
+      border: 1px solid var(--border-strong); border-radius: 22px;
+      padding: 18px; z-index: 1101; display: flex; flex-direction: column; justify-content: space-between;
+      overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+      transform: translateX(-115%); transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-section { margin-bottom: 16px; }
+    .drawer-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 8px; }
+    .drawer-item {
+      width: 100%; text-align: left; background: rgba(0, 0, 0, 0.04); border: 1px solid var(--border);
+      padding: 10px 12px; border-radius: 12px; font-size: 13px; font-weight: 600; color: #000;
+      cursor: pointer; margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .drawer-item:hover { background: #fff; border-color: #000; }
+
+    body.overlay-open {
+      overflow: hidden !important;
+      height: 100vh;
+      touch-action: none;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.34);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      z-index: 1200; align-items: center; justify-content: center; padding: 14px;
+      overflow: hidden; overscroll-behavior: contain; touch-action: none;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(24px);
+      border: 1px solid var(--border-strong); border-radius: 22px;
+      width: 100%; max-width: 520px; max-height: calc(100dvh - 28px);
+      overflow-y: auto; -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain; touch-action: pan-y;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-head h3 { font-size: 16px; font-weight: 700; }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+
+    /* Bottom 4-Board Glass Dock: Home | Live | Pending | Profile */
+    .bottom-dock {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 900;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.05);
+      display: none; justify-content: space-around; gap: 4px;
+    }
+    .dock-btn {
+      flex: 1; border: none; background: transparent; color: var(--muted);
+      padding: 5px 4px; border-radius: 12px; font-size: 10.5px; font-weight: 700;
+      cursor: pointer; transition: 0.15s ease;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    }
+    .dock-btn.active { color: #000; }
+    .dock-btn.active svg { stroke-width: 2.4; }
+
+    .toast {
+      position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); z-index: 1300;
+      background: #000; color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22); display: none;
+      white-space: nowrap;
+    }
+    .toast.show { display: block; animation: fadeIn 0.2s ease; }
+
+    @media (max-width: 768px) {
+      body { padding: 10px 12px 84px; }
+      .desktop-tabs { display: none; }
+      .bottom-dock { display: flex; }
+      .hide-mobile, .top-right .pill { display: none !important; }
+      .brand-text p { display: none; }
+      .brand-text h1 { font-size: 16px; }
+      .kpi .val { font-size: 22px; }
+      input[type="text"], input[type="email"], input[type="password"], input[type="url"], select, textarea {
+        font-size: 14px; padding: 9px 11px;
+      }
+      .card { padding: 14px; border-radius: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <div class="login-wrap" id="loginScreen">
+    <div class="glass login-card">
+      <img src="/templates/avatar.png" alt="CodeByTushu" class="login-avatar">
+      <h1>CodeByTushu Admin</h1>
+      <p>Sign in with your authorized owner email to manage Instagram AutoDM &amp; Google Drive PDFs.</p>
+      <div class="login-err" id="loginErr"></div>
+      <div class="form-group">
+        <label>Owner Email</label>
+        <input type="email" id="loginEmail" value="codebytushu@gmail.com" autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label>Admin Password / PIN</label>
+        <div class="pass-wrap">
+          <input type="password" id="loginPass" placeholder="Enter Admin Password" autocomplete="current-password" onkeydown="if(event.key==='Enter') doLogin()">
+          <button type="button" class="pass-toggle" onclick="togglePassVisibility(this)">Show</button>
+        </div>
+      </div>
+      <button class="btn primary" id="btnLogin" style="width:100%; justify-content:center; padding:11px 16px; font-size:14px;" onclick="doLogin()">
+        Unlock Admin Panel
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div class="container" id="adminApp">
+    <!-- TOP BAR: Left 3-Line Menu | Center CodeByTushu | Right Notification Bell -->
+    <header class="glass topbar">
+      <button class="icon-btn" onclick="openDrawer()" aria-label="Open Menu" title="Menu &amp; Tools">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+          <line x1="4" y1="6" x2="20" y2="6"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="18" x2="20" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="center-brand">
+        <img src="/templates/avatar.png" alt="CodeByTushu">
+        <span>CodeByTushu</span>
+      </div>
+
+      <button class="icon-btn" onclick="switchBoard('live')" aria-label="Notifications" title="Live Notifications">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+        <span class="notif-dot" id="notifBellBadge">0</span>
+      </button>
+      <span id="loggedUserLabel" style="display:none;">codebytushu@gmail.com</span>
+      <span id="sseBadge" style="display:none;"></span>
+      <span id="modeBadge" style="display:none;"></span>
+    </header>
+
+    <!-- Desktop Segmented Switcher -->
+    <div class="desktop-tabs">
+      <button class="seg-btn active" data-board="home" onclick="switchBoard('home')">Home</button>
+      <button class="seg-btn" data-board="live" onclick="switchBoard('live')">Live <span class="badge-count" id="cntLiveTop">0</span></button>
+      <button class="seg-btn" data-board="pending" onclick="switchBoard('pending')">Pending <span class="badge-count" id="cntPendingTop">0</span></button>
+      <button class="seg-btn" data-board="profile" onclick="switchBoard('profile')">Profile</button>
+      <button class="seg-btn" data-board="tools" onclick="switchBoard('tools')">Tools</button>
+    </div>
+
+    <!-- BOARD 1: HOME (Greeting + Goal Bar + 3 Ring Cards + Create Reel Automation) -->
+    <section class="board active" id="board-home">
+      <div class="hero-block">
+        <div class="hero-title">Hello, Tushu!</div>
+        <div class="hero-sub">Let's automate your Reels &amp; Google Drive DMs.</div>
+      </div>
+
+      <div class="glass goal-card">
+        <div class="goal-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+        <div class="goal-body">
+          <div class="goal-top">
+            <span>Automation Readiness</span>
+            <span id="goalCountText">0 / 0 Rules</span>
+          </div>
+          <div class="goal-track">
+            <div class="goal-fill" id="goalFillBar" style="width:0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-row">
+        <h2>Your Automation Progress</h2>
+        <button class="btn sm" onclick="switchBoard('tools')">Tools →</button>
+      </div>
+
+      <div class="ring-grid">
+        <div class="glass ring-card" onclick="switchBoard('live')">
+          <div class="rc-title">Live DMs</div>
+          <div class="rc-sub" id="ringDmSub">0 Sent</div>
+          <div class="ring-wrap">
+            <svg viewBox="0 0 60 60">
+              <circle class="ring-bg" cx="30" cy="30" r="24"></circle>
+              <circle class="ring-fg" id="ringDmCircle" cx="30" cy="30" r="24" stroke-dasharray="150.8" stroke-dashoffset="0"></circle>
+            </svg>
+            <div class="ring-val" id="kpiRate">100%</div>
+          </div>
+          <span class="rc-pill">View →</span>
+        </div>
+
+        <div class="glass ring-card" onclick="switchBoard('pending')">
+          <div class="rc-title">Rules</div>
+          <div class="rc-sub" id="ringRulesSub">0 Active</div>
+          <div class="ring-wrap">
+            <svg viewBox="0 0 60 60">
+              <circle class="ring-bg" cx="30" cy="30" r="24"></circle>
+              <circle class="ring-fg" id="ringRulesCircle" cx="30" cy="30" r="24" stroke-dasharray="150.8" stroke-dashoffset="130"></circle>
+            </svg>
+            <div class="ring-val" id="ringRulesPct">0%</div>
+          </div>
+          <span class="rc-pill">Pending →</span>
+        </div>
+
+        <div class="glass ring-card" onclick="switchBoard('profile')">
+          <div class="rc-title">Setup</div>
+          <div class="rc-sub" id="ringSetupSub">0 / 2 Ready</div>
+          <div class="ring-wrap">
+            <svg viewBox="0 0 60 60">
+              <circle class="ring-bg" cx="30" cy="30" r="24"></circle>
+              <circle class="ring-fg" id="ringSetupCircle" cx="30" cy="30" r="24" stroke-dasharray="150.8" stroke-dashoffset="150.8"></circle>
+            </svg>
+            <div class="ring-val" id="ringSetupPct">0%</div>
+          </div>
+          <span class="rc-pill">Profile →</span>
+        </div>
+      </div>
+
+      <!-- Hidden KPI mirrors for JS compatibility -->
+      <span id="kpiSent" style="display:none;">0</span>
+      <span id="kpiToday" style="display:none;">0</span>
+      <span id="kpiDrySub" style="display:none;"></span>
+      <span id="kpiRules" style="display:none;">0</span>
+      <span id="kpiTotalRulesSub" style="display:none;"></span>
+      <span id="kpiRepliesSub" style="display:none;"></span>
+
+      <div class="grid-2">
+        <div class="glass card">
+          <div class="card-head">
+            <h2>New Reel Comment-to-DM</h2>
+            <span style="font-size:11px; color:var(--muted);">Reel + Keyword + Drive PDF</span>
+          </div>
+
+          <div class="form-group">
+            <label>Instagram Reel / Post URL</label>
+            <div class="input-row">
+              <input type="url" id="newReelUrl" placeholder="https://www.instagram.com/reel/...">
+              <button class="btn" id="btnResolveReel" onclick="resolveReelLink()">Resolve ID</button>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Reel Title / Topic</label>
+              <input type="text" id="newRuleTitle" placeholder="e.g. JS Closures Guide">
+            </div>
+            <div class="form-group">
+              <label>Trigger Keyword (Comment)</label>
+              <input type="text" id="newRuleKeyword" placeholder="e.g. CLOSURE" style="text-transform:uppercase;">
+              <div class="kw-chips">
+                <button type="button" class="kw-chip" onclick="document.getElementById('newRuleKeyword').value='PROMPT'">PROMPT</button>
+                <button type="button" class="kw-chip" onclick="document.getElementById('newRuleKeyword').value='CLOSURE'">CLOSURE</button>
+                <button type="button" class="kw-chip" onclick="document.getElementById('newRuleKeyword').value='DSA'">DSA</button>
+                <button type="button" class="kw-chip" onclick="document.getElementById('newRuleKeyword').value='NOTES'">NOTES</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="drive-box">
+            <div class="drive-box-head">
+              <span>PDF Attachment (Auto-uploads to Drive)</span>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <input type="file" id="pdfFileInput" accept="application/pdf" style="display:none;" onchange="handlePdfFileSelected(this)">
+                <button class="btn sm primary" id="btnUploadPdf" onclick="document.getElementById('pdfFileInput').click()">Upload PDF</button>
+                <button class="btn sm" onclick="loadDriveFilesPicker()">Pick Drive</button>
+              </div>
+            </div>
+            <div id="drivePickerList" style="display:none; margin-bottom:8px;"></div>
+            <input type="url" id="newRuleLink" placeholder="Google Drive PDF Link (auto-filled on upload)">
+          </div>
+
+          <input type="hidden" id="newRuleMediaId">
+          <button class="btn primary" id="btnCreateRule" style="width:100%; justify-content:center; padding:11px 14px;" onclick="createNewAutomation()">
+            Save &amp; Activate Automation
+          </button>
+        </div>
+
+        <div class="glass card">
+          <div class="card-head">
+            <h2>Active Automations</h2>
+            <button class="btn sm" onclick="switchBoard('pending')">View Pending →</button>
+          </div>
+          <div class="rules-list" id="homeReadyList" style="max-height:360px;">
+            <div class="empty">Loading active rules...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOARD 2: LIVE (What's Happening Right Now) -->
+    <section class="board" id="board-live">
+      <div class="glass card">
+        <div class="card-head">
+          <h2>Live Comment-to-DM Activity</h2>
+          <div class="filters">
+            <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
+            <button class="filter-btn" onclick="setFilter('delivered', this)">Sent / Dry</button>
+            <button class="filter-btn" onclick="setFilter('failed', this)">Failed</button>
+            <button class="filter-btn" onclick="setFilter('ignored', this)">Ignored</button>
+            <button class="btn sm" onclick="clearFeed()">Clear</button>
+          </div>
+        </div>
+        <div class="feed" id="liveFeed">
+          <div class="empty">No live comment events yet. Test in Tools → Simulator!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOARD 3: PENDING (Rules Missing PDF / Drive Link) -->
+    <section class="board" id="board-pending">
+      <div class="glass card">
+        <div class="card-head">
+          <h2>Pending Resource Links</h2>
+          <span style="font-size:11px; color:var(--muted);">Add Google Drive PDF link to activate</span>
+        </div>
+        <div class="rules-list" id="pendingRulesList">
+          <div class="empty">All rules have resources configured!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOARD 4: PROFILE (Personal Dashboard + Meta & Drive Settings, No Sign Out here) -->
+    <section class="board" id="board-profile">
+      <div class="glass card">
+        <div class="card-head">
+          <h2>Personal Dashboard</h2>
+          <button class="btn sm" onclick="openSettingsModal()">Edit Meta Keys</button>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:12px; padding:12px; background:rgba(0,0,0,0.035); border:1px solid var(--border); border-radius:14px; margin-bottom:14px;">
+          <img src="/templates/avatar.png" alt="CodeByTushu" style="width:48px; height:48px; border-radius:14px; object-fit:cover; border:1px solid var(--border-strong);">
+          <div>
+            <div style="font-size:16px; font-weight:700; color:#000;">CodeByTushu</div>
+            <div style="font-size:12px; color:var(--muted);" id="profileBoardEmail">codebytushu@gmail.com · @codebytushu</div>
+          </div>
+        </div>
+
+        <div class="meta-grid" style="margin-bottom:14px;">
+          <div class="meta-item"><span>IG Account ID</span><strong id="profCfgAccount">—</strong></div>
+          <div class="meta-item"><span>Access Token</span><strong id="profCfgToken">—</strong></div>
+          <div class="meta-item"><span>Automation Mode</span><strong id="profCfgMode">DRY-RUN</strong></div>
+          <div class="meta-item"><span>Google Drive</span><strong id="profDriveStatus">Not Connected</strong></div>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
+          <button class="btn primary" onclick="openSettingsModal()">Meta Webhook Settings</button>
+          <button class="btn" onclick="openDriveModal()">Connect Google Drive</button>
+          <button class="btn" onclick="switchBoard('tools')">Open Simulator &amp; Tools</button>
+        </div>
+
+        <!-- App Update (GitHub OTA) directly below My Profile -->
+        <div style="padding:14px; background:rgba(0,0,0,0.035); border:1px solid var(--border-strong); border-radius:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+            <div style="display:flex; align-items:center; gap:9px;">
+              <div style="width:34px; height:34px; border-radius:10px; background:#000; color:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+              </div>
+              <div>
+                <div style="font-size:13.5px; font-weight:700; color:#000;">App Updates (GitHub OTA)</div>
+                <div style="font-size:11px; color:var(--muted);" id="otaVersionLabel">Current Version: v2.1.0</div>
+              </div>
+            </div>
+            <button class="btn sm primary" id="btnCheckOta" onclick="checkGithubOta()">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+              </svg>
+              <span>Update</span>
+            </button>
+          </div>
+
+          <div class="input-row" style="margin-bottom:8px;">
+            <input type="text" id="otaRepoInput" placeholder="GitHub Repo (e.g. codebytushu/autodm-app)">
+            <button class="btn sm" onclick="saveOtaRepo()">Save Repo</button>
+          </div>
+          <div id="otaStatusBox" style="font-size:11.5px; color:var(--muted);">
+            Connect your GitHub repository to receive 1-tap OTA &amp; APK updates.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOARD 5: TOOLS (Webhook Simulator, IG Sync, Drive Files & All Rules) -->
+    <section class="board" id="board-tools">
+      <div class="grid-2">
+        <div class="glass card">
+          <div class="card-head">
+            <h2>Webhook Simulator</h2>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Commenter Username</label>
+              <input type="text" id="simUser" value="rahul_dev_99" placeholder="username">
+            </div>
+            <div class="form-group">
+              <label>Comment Text</label>
+              <input type="text" id="simComment" value="Bhai PROMPT bhej do please!" placeholder="PROMPT">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Target Rule (Optional)</label>
+            <select id="simVideoSelect">
+              <option value="">Auto-detect keyword across all active rules</option>
+            </select>
+          </div>
+          <button class="btn primary" id="btnSimulate" style="width:100%; justify-content:center;" onclick="simulateWebhook()">
+            Simulate Comment Webhook
+          </button>
+        </div>
+
+        <div class="glass card">
+          <div class="card-head">
+            <h2>IG Reels &amp; Drive Tools</h2>
+            <button class="btn sm" onclick="syncIgMedia()">Sync IG Reels</button>
+          </div>
+          <div id="igMediaBox" style="margin-bottom:10px;">
+            <div style="font-size:12px; color:var(--muted);">Tap "Sync IG Reels" to fetch Media IDs from @codebytushu.</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn sm" onclick="openDriveModal()">Google Drive Setup</button>
+            <button class="btn sm" onclick="testMetaConnection()">Test Meta Connection</button>
+          </div>
+          <div id="connResult" style="margin-top:8px; font-size:12px; color:var(--text-soft);"></div>
+        </div>
+      </div>
+
+      <div class="glass card">
+        <div class="card-head">
+          <h2>All Keyword Rules</h2>
+          <button class="btn sm" onclick="loadRules()">Refresh</button>
+        </div>
+        <div class="rules-list" id="allRulesList">
+          <div class="empty">Loading rules...</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- LEFT 3-LINE SLIDE-OUT DRAWER (Full Data & Quick Navigation) -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+  <aside class="drawer" id="sideDrawer">
+    <div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <img src="/templates/avatar.png" alt="CodeByTushu" style="width:36px; height:36px; border-radius:10px; border:1px solid var(--border);">
+          <div>
+            <div style="font-size:14px; font-weight:700;">CodeByTushu</div>
+            <div style="font-size:11px; color:var(--muted);" id="drawerEmail">codebytushu@gmail.com</div>
+          </div>
+        </div>
+        <button class="btn sm" onclick="closeDrawer()">✕</button>
+      </div>
+
+      <div class="drawer-section">
+        <div class="drawer-label">Boards</div>
+        <button class="drawer-item" onclick="switchBoard('home'); closeDrawer();">Home &amp; Create <span>→</span></button>
+        <button class="drawer-item" onclick="switchBoard('live'); closeDrawer();">Live Activity <span id="drawerLiveCnt">0</span></button>
+        <button class="drawer-item" onclick="switchBoard('pending'); closeDrawer();">Pending Links <span id="drawerPendingCnt">0</span></button>
+        <button class="drawer-item" onclick="switchBoard('tools'); closeDrawer();">Tools &amp; All Rules <span id="drawerTotalCnt">0</span></button>
+      </div>
+
+      <div class="drawer-section">
+        <div class="drawer-label">Connections &amp; Account</div>
+        <button class="drawer-item" onclick="closeDrawer(); openProfileModal();">Owner Profile <span>@codebytushu</span></button>
+        <button class="drawer-item" onclick="closeDrawer(); openSettingsModal();">Meta Webhook &amp; API <span id="drawerMetaStatus">—</span></button>
+        <button class="drawer-item" onclick="closeDrawer(); openDriveModal();">Google Drive <span id="drawerDriveStatus">—</span></button>
+        <a href="/templates/index.html" class="drawer-item" style="text-decoration:none;">Creator Studio <span>↗</span></a>
+      </div>
+    </div>
+
+    <div style="padding-top:10px; border-top:1px solid var(--border);">
+      <button class="btn primary" style="width:100%; justify-content:center;" onclick="doLogout()">Sign Out</button>
+    </div>
+  </aside>
+
+  <!-- TOP-RIGHT PERSONAL DASHBOARD & SETTINGS MODAL (No Sign Out here) -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Personal Dashboard</h3>
+        <button class="btn sm" onclick="closeSettingsModal()">✕</button>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:12px; padding:12px; background:rgba(0,0,0,0.035); border:1px solid var(--border); border-radius:14px; margin-bottom:14px;">
+        <img src="/templates/avatar.png" alt="CodeByTushu" style="width:44px; height:44px; border-radius:12px; object-fit:cover; border:1px solid var(--border-strong);">
+        <div>
+          <div style="font-size:15px; font-weight:700; color:#000;">CodeByTushu</div>
+          <div style="font-size:11.5px; color:var(--muted);" id="personalDashEmail">codebytushu@gmail.com · @codebytushu</div>
+        </div>
+      </div>
+
+      <div class="webhook-bar">
+        <div>
+          <span style="font-size:11px; color:var(--muted); display:block;">Meta Webhook Callback URL</span>
+          <span class="mono" id="webhookUrlText">Loading...</span>
+        </div>
+        <button class="btn sm" onclick="copyWebhookUrl()">Copy</button>
+      </div>
+
+      <div class="meta-grid" style="margin-bottom:14px;">
+        <div class="meta-item"><span>IG Account ID</span><strong id="cfgAccount">—</strong></div>
+        <div class="meta-item"><span>Access Token</span><strong id="cfgToken">—</strong></div>
+        <div class="meta-item"><span>App Secret</span><strong id="cfgSecret">—</strong></div>
+        <div class="meta-item"><span>Public Reply</span><strong id="cfgReply">—</strong></div>
+      </div>
+
+      <div class="form-group">
+        <label>Instagram Business/Creator Account ID (IG_ACCOUNT_ID)</label>
+        <input type="text" id="inpAccountId" placeholder="e.g. 17841400000000000">
+      </div>
+      <div class="form-group">
+        <label>Long-Lived Access Token (META_ACCESS_TOKEN)</label>
+        <input type="password" id="inpAccessToken" placeholder="Paste EAA... token (leave blank to keep existing)">
+      </div>
+      <div class="form-group">
+        <label>Webhook Verify Token (META_VERIFY_TOKEN)</label>
+        <input type="text" id="inpVerifyToken" value="codebytushu_verify_token">
+      </div>
+      <div class="form-group">
+        <label>Meta App Secret — Optional HMAC (META_APP_SECRET)</label>
+        <input type="password" id="inpAppSecret" placeholder="App Settings > Basic > App Secret">
+      </div>
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label>Automation Mode</label>
+          <select id="inpAutoMode">
+            <option value="live">Live (Send Real Meta DMs)</option>
+            <option value="dry_run">Dry-Run (Log Only)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Auto Public Comment Reply</label>
+          <select id="inpPublicReply">
+            <option value="true">Enabled</option>
+            <option value="false">Disabled</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" onclick="closeSettingsModal()">Cancel</button>
+        <button class="btn primary" onclick="saveMetaConfigForm()">Save &amp; Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: OWNER PROFILE & SIGN OUT -->
+  <div class="modal-backdrop" id="profileModal">
+    <div class="modal" style="max-width:420px; text-align:center;">
+      <div class="modal-head">
+        <h3>Owner Profile</h3>
+        <button class="btn sm" onclick="closeProfileModal()">✕</button>
+      </div>
+      <img src="/templates/avatar.png" alt="CodeByTushu" style="width:74px; height:74px; border-radius:20px; object-fit:cover; border:1px solid var(--border-strong); margin-bottom:10px; box-shadow:var(--shadow-sm);">
+      <h4 style="font-size:18px; font-weight:700; letter-spacing:-0.02em;">CodeByTushu</h4>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:14px;" id="profileEmailText">codebytushu@gmail.com</p>
+
+      <div class="meta-grid" style="text-align:left; margin-bottom:16px;">
+        <div class="meta-item"><span>Role</span><strong>Admin Owner</strong></div>
+        <div class="meta-item"><span>Instagram</span><strong>@codebytushu</strong></div>
+        <div class="meta-item"><span>Automation</span><strong id="profileModeText">DRY-RUN</strong></div>
+        <div class="meta-item"><span>Google Drive</span><strong id="profileDriveText">Not Connected</strong></div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button class="btn" style="width:100%; justify-content:center;" onclick="closeProfileModal(); openDriveModal();">Manage Google Drive</button>
+        <button class="btn" style="width:100%; justify-content:center;" onclick="closeProfileModal(); openSettingsModal();">Meta Webhook Settings</button>
+        <button class="btn primary" style="width:100%; justify-content:center; margin-top:4px;" onclick="doLogout()">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: GOOGLE DRIVE OAUTH -->
+  <div class="modal-backdrop" id="driveModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Google Drive Connection</h3>
+        <button class="btn sm" onclick="closeDriveModal()">✕</button>
+      </div>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">
+        Connect your Google Drive once so any PDF you upload from the Admin Panel automatically goes to Drive and generates a shareable DM link.
+      </p>
+      <div class="form-group">
+        <label>Authorized Redirect URI (Add in Google Cloud Console)</label>
+        <input type="text" id="driveRedirectDisplay" readonly>
+      </div>
+      <div class="form-group">
+        <label>Google OAuth Client ID</label>
+        <input type="text" id="inpDriveClientId" placeholder="xxxx.apps.googleusercontent.com">
+      </div>
+      <div class="form-group">
+        <label>Google OAuth Client Secret</label>
+        <input type="password" id="inpDriveClientSecret" placeholder="GOCSPX-...">
+      </div>
+      <div class="modal-foot" style="justify-content:space-between;">
+        <button class="btn" onclick="saveDriveCredentialsOnly()">Save Keys</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" onclick="closeDriveModal()">Close</button>
+          <button class="btn primary" onclick="connectGoogleDrive()">Connect Drive</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT KEYWORD RULE -->
+  <div class="modal-backdrop" id="ruleModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Edit Keyword Rule</h3>
+        <button class="btn sm" onclick="closeRuleModal()">✕</button>
+      </div>
+      <input type="hidden" id="editRuleId">
+      <div class="form-group">
+        <label>Video / Reel Title</label>
+        <input type="text" id="editRuleTitle">
+      </div>
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label>Trigger Keyword</label>
+          <input type="text" id="editRuleKeyword" placeholder="e.g. CLOSURE">
+        </div>
+        <div class="form-group">
+          <label>Instagram Media ID (Optional)</label>
+          <input type="text" id="editRuleMediaId" placeholder="Auto-filled via Resolve ID">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Instagram Reel URL (Optional)</label>
+        <input type="url" id="editRuleReelUrl" placeholder="https://www.instagram.com/reel/...">
+      </div>
+      <div class="form-group">
+        <label>Google Drive / Resource Link</label>
+        <input type="url" id="editRuleLink" placeholder="https://drive.google.com/...">
+      </div>
+      <div class="form-group">
+        <label>Or Resource Info / Text (Min 12 chars if no URL)</label>
+        <textarea id="editRuleInfo" rows="2" placeholder="Optional notes or instructions..."></textarea>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" onclick="closeRuleModal()">Cancel</button>
+        <button class="btn primary" onclick="saveRuleEdit()">Save Rule</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- MOBILE BOTTOM 4-BOARD DOCK: Home | Live | Pending | Profile -->
+  <nav class="bottom-dock" id="bottomDock">
+    <button class="dock-btn active" data-board="home" onclick="switchBoard('home')">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+      </svg>
+      <span>Home</span>
+    </button>
+    <button class="dock-btn" data-board="live" onclick="switchBoard('live')">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+      </svg>
+      <span>Live</span>
+    </button>
+    <button class="dock-btn" data-board="pending" onclick="switchBoard('pending')">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+      </svg>
+      <span>Pending</span>
+    </button>
+    <button class="dock-btn" data-board="profile" onclick="switchBoard('profile')">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+        <circle cx="12" cy="7" r="4"></circle>
+      </svg>
+      <span>Profile</span>
+    </button>
+  </nav>
+
+  <script>
+    let allEvents = [];
+    let currentFilter = 'all';
+    let allMappings = [];
+    let currentConfig = {};
+    let pollTimer = null;
+
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function fmtTime(iso) {
+      if (!iso) return '';
+      try {
+        return new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      } catch (_) {
+        return iso;
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    function togglePassVisibility(btn) {
+      const inp = document.getElementById('loginPass');
+      const isPass = inp.type === 'password';
+      inp.type = isPass ? 'text' : 'password';
+      btn.textContent = isPass ? 'Hide' : 'Show';
+    }
+
+    function switchBoard(name) {
+      document.querySelectorAll('.board').forEach(b => b.classList.remove('active'));
+      const target = document.getElementById(`board-${name}`);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('[data-board]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-board') === name);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function syncOverlayScrollLock() {
+      const anyOpen = Boolean(
+        document.querySelector('.modal-backdrop.open') ||
+        document.getElementById('sideDrawer').classList.contains('open')
+      );
+      document.body.classList.toggle('overlay-open', anyOpen);
+    }
+
+    function openDrawer() {
+      document.getElementById('drawerBackdrop').classList.add('open');
+      document.getElementById('sideDrawer').classList.add('open');
+      syncOverlayScrollLock();
+    }
+    function closeDrawer() {
+      document.getElementById('drawerBackdrop').classList.remove('open');
+      document.getElementById('sideDrawer').classList.remove('open');
+      syncOverlayScrollLock();
+    }
+
+    // --- AUTH ---
+    async function checkAuthAndBoot() {
+      const res = await fetch('/api/auth/me');
+      const data = await res.json();
+      if (data.authenticated) {
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('adminApp').classList.add('visible');
+        document.getElementById('loggedUserLabel').textContent = data.email;
+        document.getElementById('drawerEmail').textContent = data.email;
+        bootDashboard();
+      } else {
+        document.getElementById('loginScreen').style.display = 'flex';
+        document.getElementById('adminApp').classList.remove('visible');
+        if (data.allowedEmail) document.getElementById('loginEmail').value = data.allowedEmail;
+      }
+    }
+
+    async function doLogin() {
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPass').value;
+      const errBox = document.getElementById('loginErr');
+      const btn = document.getElementById('btnLogin');
+      errBox.style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          errBox.textContent = data.error || 'Login failed';
+          errBox.style.display = 'block';
+          return;
+        }
+        await checkAuthAndBoot();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Unlock Admin Panel';
+      }
+    }
+
+    async function doLogout() {
+      await fetch('/api/auth/logout', { method: 'POST' });
+      location.reload();
+    }
+
+    function bootDashboard() {
+      document.getElementById('webhookUrlText').textContent = `${window.location.origin}/api/automation/webhook`;
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('drive') === 'connected') {
+        showToast('Google Drive connected!');
+        history.replaceState({}, '', '/tracker');
+      } else if (params.get('drive_error')) {
+        showToast(`Drive error: ${params.get('drive_error')}`);
+        history.replaceState({}, '', '/tracker');
+      }
+      loadRules();
+      refreshStats();
+      checkDriveStatus();
+      connectStream();
+    }
+
+    function updateConfigUI(cfg) {
+      if (!cfg) return;
+      currentConfig = cfg;
+      const modeBadge = document.getElementById('modeBadge');
+      const isLive = cfg.mode === 'live' && cfg.configured;
+      modeBadge.className = isLive ? 'pill hide-mobile live' : 'pill hide-mobile';
+      modeBadge.textContent = isLive ? 'LIVE' : 'DRY-RUN';
+      document.getElementById('drawerMetaStatus').textContent = isLive ? 'Live' : 'Dry-Run';
+
+      document.getElementById('cfgAccount').textContent = cfg.instagramAccountIdMasked || 'Not Set';
+      document.getElementById('cfgToken').textContent = cfg.hasAccessToken ? 'Configured' : 'Missing';
+      document.getElementById('cfgSecret').textContent = cfg.hasAppSecret ? 'Enforced' : 'Optional';
+      document.getElementById('cfgReply').textContent = cfg.autoPublicReply ? 'Enabled' : 'Disabled';
+
+      const pa = document.getElementById('profCfgAccount');
+      const pt = document.getElementById('profCfgToken');
+      const pm = document.getElementById('profCfgMode');
+      const otaInp = document.getElementById('otaRepoInput');
+      if (pa) pa.textContent = cfg.instagramAccountIdMasked || 'Not Set';
+      if (pt) pt.textContent = cfg.hasAccessToken ? 'Configured' : 'Missing';
+      if (pm) pm.textContent = isLive ? 'LIVE' : 'DRY-RUN';
+      if (otaInp && cfg.githubOtaRepo && !otaInp.value) otaInp.value = cfg.githubOtaRepo;
+      updateSetupRing();
+    }
+
+    async function saveOtaRepo() {
+      const repo = document.getElementById('otaRepoInput').value.trim();
+      const res = await fetch('/api/automation/config', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ githubOtaRepo: repo })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        updateConfigUI(data.config);
+        showToast('GitHub OTA repo saved!');
+        checkGithubOta();
+      } else {
+        showToast(data.error || 'Failed to save repo');
+      }
+    }
+
+    async function checkGithubOta() {
+      const btn = document.getElementById('btnCheckOta');
+      const box = document.getElementById('otaStatusBox');
+      const repo = document.getElementById('otaRepoInput').value.trim();
+      btn.disabled = true;
+      box.textContent = 'Checking GitHub Releases for updates...';
+      try {
+        const q = repo ? `?repo=${encodeURIComponent(repo)}` : '';
+        const res = await fetch(`/api/ota/check${q}`);
+        const data = await res.json();
+        if (data.currentVersion) {
+          document.getElementById('otaVersionLabel').textContent = `Current Version: v${data.currentVersion}`;
+        }
+        if (!data.configured) {
+          box.textContent = data.message || 'Enter your GitHub repo (owner/repo) above.';
+          return;
+        }
+        if (!data.ok) {
+          box.textContent = data.error || 'Could not check GitHub updates.';
+          return;
+        }
+        if (data.updateAvailable) {
+          box.innerHTML = `
+            <div style="color:#000; font-weight:700; margin-bottom:6px;">
+              New Update Available: v${esc(data.latestVersion)}
+            </div>
+            ${data.releaseNotes ? `<div style="margin-bottom:8px;">${esc(data.releaseNotes.slice(0, 140))}</div>` : ''}
+            <a href="${esc(data.apkDownloadUrl || data.htmlUrl)}" target="_blank" class="btn sm primary" style="text-decoration:none;">
+              Download APK / Apply OTA
+            </a>
+          `;
+          showToast(`Update v${data.latestVersion} available!`);
+        } else {
+          box.innerHTML = `<strong style="color:#000;">Up to date (v${esc(data.currentVersion)})</strong> · Connected to ${esc(data.repo)}`;
+          showToast('App is up to date!');
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function setRingProgress(circleId, pct) {
+      const el = document.getElementById(circleId);
+      if (!el) return;
+      const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
+      const offset = 150.8 * (1 - clamped / 100);
+      el.style.strokeDashoffset = String(offset.toFixed(1));
+    }
+
+    function updateSetupRing() {
+      const metaOk = Boolean(currentConfig && currentConfig.configured);
+      const driveOk = (document.getElementById('drawerDriveStatus')?.textContent || '') === 'Connected';
+      const readyCount = (metaOk ? 1 : 0) + (driveOk ? 1 : 0);
+      const pct = readyCount * 50;
+      const subEl = document.getElementById('ringSetupSub');
+      const pctEl = document.getElementById('ringSetupPct');
+      if (subEl) subEl.textContent = `${readyCount} / 2 Ready`;
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      setRingProgress('ringSetupCircle', pct);
+    }
+
+    function updateStatsUI(stats) {
+      if (!stats) return;
+      document.getElementById('kpiSent').textContent = stats.dmsSent ?? 0;
+      document.getElementById('kpiToday').textContent = stats.todayCount ?? 0;
+      document.getElementById('kpiDrySub').textContent = `Dry-run: ${stats.dryRunCount ?? 0}`;
+      document.getElementById('kpiRules').textContent = stats.activeRules ?? 0;
+      document.getElementById('kpiTotalRulesSub').textContent = `Total: ${stats.totalRules ?? 0}`;
+      const rate = stats.successRate ?? 100;
+      document.getElementById('kpiRate').textContent = `${rate}%`;
+      document.getElementById('kpiRepliesSub').textContent = `Replies: ${stats.publicRepliesSent ?? 0}`;
+
+      const activeRules = stats.activeRules ?? 0;
+      const totalRules = stats.totalRules ?? 0;
+      const rulesPct = totalRules > 0 ? Math.round((activeRules / totalRules) * 100) : 0;
+      const goalText = document.getElementById('goalCountText');
+      const goalFill = document.getElementById('goalFillBar');
+      if (goalText) goalText.textContent = `${activeRules} / ${totalRules} Rules`;
+      if (goalFill) goalFill.style.width = `${rulesPct}%`;
+
+      const dmSub = document.getElementById('ringDmSub');
+      const rSub = document.getElementById('ringRulesSub');
+      const rPct = document.getElementById('ringRulesPct');
+      if (dmSub) dmSub.textContent = `${(stats.dmsSent ?? 0) + (stats.dryRunCount ?? 0)} Sent`;
+      if (rSub) rSub.textContent = `${activeRules} Active`;
+      if (rPct) rPct.textContent = `${rulesPct}%`;
+      setRingProgress('ringDmCircle', rate);
+      setRingProgress('ringRulesCircle', rulesPct);
+
+      const liveTotal = stats.totalEvents ?? allEvents.length;
+      document.getElementById('cntLiveTop').textContent = liveTotal;
+      document.getElementById('notifBellBadge').textContent = liveTotal;
+      document.getElementById('drawerLiveCnt').textContent = liveTotal;
+    }
+
+    function setFilter(filter, btn) {
+      currentFilter = filter;
+      btn.parentElement.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderFeed();
+    }
+
+    function renderFeed() {
+      const feed = document.getElementById('liveFeed');
+      const filtered = allEvents.filter(ev => {
+        if (currentFilter === 'all') return true;
+        if (currentFilter === 'delivered') return ev.dmStatus === 'sent' || ev.dmStatus === 'dry_run';
+        if (currentFilter === 'failed') return ev.dmStatus === 'failed';
+        if (currentFilter === 'ignored') return ev.dmStatus === 'ignored';
+        return true;
+      });
+
+      if (!filtered.length) {
+        feed.innerHTML = '<div class="empty">No live comment events yet. Test in Tools → Simulator!</div>';
+        return;
+      }
+
+      feed.innerHTML = filtered.slice(0, 80).map(ev => {
+        const statusLabel = (ev.dmStatus || 'unknown').toUpperCase().replace('_', '-');
+        const statusClass = ['sent', 'dry_run', 'failed', 'ignored'].includes(ev.dmStatus) ? ev.dmStatus : 'ignored';
+        const retryBtn = (ev.dmStatus === 'failed' || ev.dmStatus === 'dry_run')
+          ? `<button class="btn sm" onclick="retryEvent('${esc(ev.id)}')">Retry DM</button>`
+          : '';
+        return `
+          <div class="evt">
+            <div class="evt-top">
+              <div>
+                <span class="evt-user">@${esc(ev.fromUsername || 'ig_user')}</span>
+                ${ev.keyword ? `<span class="tag kw">${esc(ev.keyword)}</span>` : ''}
+                <span class="tag ${statusClass}">${esc(statusLabel)}</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-size:11px; color:var(--muted);">${fmtTime(ev.timestamp)}</span>
+                ${retryBtn}
+              </div>
+            </div>
+            <div class="evt-comment">"${esc(ev.commentText)}"</div>
+            <div class="evt-meta">
+              ${ev.videoTitle ? `<span>${esc(ev.videoTitle)}</span>` : ''}
+              ${ev.replyStatus && ev.replyStatus !== 'skipped' ? `<span>Reply: ${esc(ev.replyStatus)}</span>` : ''}
+              ${ev.latencyMs !== undefined ? `<span>${ev.latencyMs}ms</span>` : ''}
+              ${ev.metaError ? `<span>Note: ${esc(ev.metaError)}</span>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function ruleCardHtml(m) {
+      return `
+        <div class="rule-item">
+          <div class="rule-info">
+            <div class="rule-title">
+              <span class="tag kw">${esc(m.ctaKeyword)}</span>
+              <span>${esc(m.videoTitle)}</span>
+            </div>
+            <div class="rule-sub">
+              Hits: <strong>${m.triggerCount || 0}</strong> ·
+              ${m.resourceConfigured ? 'Active' : 'Pending PDF Link'}
+              ${m.mediaId ? `· ID: ${esc(m.mediaId)}` : ''}
+            </div>
+          </div>
+          <div class="rule-actions">
+            <button class="btn sm ${m.resourceConfigured ? '' : 'primary'}" onclick="openRuleModal('${esc(m.id)}')">
+              ${m.resourceConfigured ? 'Edit' : 'Add Link'}
+            </button>
+            <button class="btn sm" onclick="toggleRule('${esc(m.id)}')">
+              ${m.ctaEnabled !== false ? 'Pause' : 'Enable'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRules() {
+      const ready = allMappings.filter(m => Boolean(m.resourceConfigured));
+      const pending = allMappings.filter(m => !m.resourceConfigured);
+
+      document.getElementById('cntPendingTop').textContent = pending.length;
+      document.getElementById('drawerPendingCnt').textContent = pending.length;
+      document.getElementById('drawerTotalCnt').textContent = allMappings.length;
+
+      document.getElementById('homeReadyList').innerHTML = ready.length
+        ? ready.map(ruleCardHtml).join('')
+        : '<div class="empty">No active rules yet. Create one on the left!</div>';
+
+      document.getElementById('pendingRulesList').innerHTML = pending.length
+        ? pending.map(ruleCardHtml).join('')
+        : '<div class="empty">All rules have Drive links configured!</div>';
+
+      document.getElementById('allRulesList').innerHTML = allMappings.length
+        ? allMappings.map(ruleCardHtml).join('')
+        : '<div class="empty">No rules found.</div>';
+    }
+
+    function connectStream() {
+      const sseBadge = document.getElementById('sseBadge');
+      if (window.location.hostname.includes('vercel.app')) {
+        sseBadge.className = 'pill live';
+        sseBadge.innerHTML = '<span class="status-dot"></span> CLOUD SYNC';
+        if (!pollTimer) pollTimer = setInterval(refreshStats, 10000);
+        return;
+      }
+      const es = new EventSource('/api/automation/stream');
+      es.addEventListener('open', () => {
+        sseBadge.className = 'pill hide-mobile live';
+        sseBadge.innerHTML = '<span class="status-dot"></span> LIVE';
+      });
+      es.addEventListener('snapshot', (e) => {
+        const data = JSON.parse(e.data);
+        allEvents = data.events || [];
+        updateConfigUI(data.config);
+        updateStatsUI(data.stats);
+        renderFeed();
+      });
+      es.addEventListener('automation', (e) => {
+        const evt = JSON.parse(e.data);
+        const idx = allEvents.findIndex(x => x.id === evt.id);
+        if (idx >= 0) allEvents[idx] = evt;
+        else allEvents.unshift(evt);
+        refreshStats();
+        renderFeed();
+      });
+      es.addEventListener('error', () => {
+        sseBadge.className = 'pill hide-mobile';
+        sseBadge.innerHTML = '<span class="status-dot"></span> POLLING';
+        if (!pollTimer) pollTimer = setInterval(refreshStats, 10000);
+      });
+    }
+
+    async function refreshStats() {
+      const res = await fetch('/api/automation/live-stats?limit=80');
+      if (res.status === 401) return;
+      const data = await res.json();
+      if (data.ok) {
+        updateConfigUI(data.config);
+        updateStatsUI(data.stats);
+        allEvents = data.events || [];
+        renderFeed();
+      }
+    }
+
+    async function loadRules() {
+      const res = await fetch('/api/cta-mappings');
+      if (res.status === 401) return;
+      const data = await res.json();
+      allMappings = data.mappings || [];
+
+      const select = document.getElementById('simVideoSelect');
+      select.innerHTML = '<option value="">Auto-detect keyword across all active rules</option>' +
+        allMappings.map(m => `<option value="${esc(m.id)}">${esc(m.ctaKeyword)} — ${esc(m.videoTitle)}</option>`).join('');
+
+      renderRules();
+    }
+
+    async function resolveReelLink() {
+      const reelUrl = document.getElementById('newReelUrl').value.trim();
+      if (!reelUrl) return showToast('Paste an Instagram Reel URL first');
+      const btn = document.getElementById('btnResolveReel');
+      btn.disabled = true;
+      btn.textContent = 'Resolving...';
+      try {
+        const res = await fetch('/api/automation/resolve-reel', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ reelUrl })
+        });
+        const data = await res.json();
+        if (data.ok && data.mediaId) {
+          document.getElementById('newRuleMediaId').value = data.mediaId;
+          if (!document.getElementById('newRuleTitle').value.trim() && data.caption) {
+            document.getElementById('newRuleTitle').value = data.caption.split('\n')[0].slice(0, 50);
+          }
+          showToast(`Reel matched! ID: ${data.mediaId}`);
+        } else {
+          showToast(data.reason === 'meta_not_configured'
+            ? 'Connect Meta in Settings to auto-resolve ID.'
+            : (data.error || 'Could not resolve Media ID'));
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Resolve ID';
+      }
+    }
+
+    async function handlePdfFileSelected(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const btn = document.getElementById('btnUploadPdf');
+      btn.disabled = true;
+      btn.textContent = 'Uploading...';
+      try {
+        const base64Data = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+        const res = await fetch('/api/drive/upload', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ filename: file.name, base64Data, mimeType: file.type || 'application/pdf' })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showToast(data.error || 'Google Drive upload failed');
+          if (String(data.error || '').toLowerCase().includes('connect')) openDriveModal();
+          return;
+        }
+        document.getElementById('newRuleLink').value = data.webViewLink;
+        if (!document.getElementById('newRuleTitle').value.trim()) {
+          document.getElementById('newRuleTitle').value = file.name.replace(/\.pdf$/i, '');
+        }
+        showToast('PDF uploaded to Drive & link attached!');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Upload PDF';
+        input.value = '';
+      }
+    }
+
+    async function loadDriveFilesPicker() {
+      const box = document.getElementById('drivePickerList');
+      box.style.display = 'block';
+      box.innerHTML = '<div style="font-size:11px; color:var(--muted);">Loading Drive PDFs...</div>';
+      const res = await fetch('/api/drive/files');
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        box.innerHTML = `<div style="font-size:11px; color:var(--muted);">${esc(data.error || 'Connect Google Drive first')}</div>`;
+        return;
+      }
+      const files = data.files || [];
+      if (!files.length) {
+        box.innerHTML = '<div style="font-size:11px; color:var(--muted);">No PDFs in Drive yet.</div>';
+        return;
+      }
+      box.innerHTML = files.slice(0, 5).map(f => `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:5px 0; border-bottom:1px solid var(--border); font-size:11px;">
+          <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(f.name)}</span>
+          <button class="btn sm" onclick="document.getElementById('newRuleLink').value='${esc(f.webViewLink)}'; document.getElementById('drivePickerList').style.display='none'; showToast('Drive link selected!');">Attach</button>
+        </div>
+      `).join('');
+    }
+
+    async function createNewAutomation() {
+      const reelUrl = document.getElementById('newReelUrl').value.trim();
+      const videoTitle = document.getElementById('newRuleTitle').value.trim();
+      const ctaKeyword = document.getElementById('newRuleKeyword').value.trim().toUpperCase();
+      const resourceLink = document.getElementById('newRuleLink').value.trim();
+      const mediaId = document.getElementById('newRuleMediaId').value.trim();
+
+      if (!videoTitle || !ctaKeyword) return showToast('Enter Reel Title & Keyword');
+      const btn = document.getElementById('btnCreateRule');
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/cta-mappings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ videoTitle, ctaKeyword, reelUrl, mediaId, resourceLink, ctaEnabled: true, source: 'admin-panel' })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          document.getElementById('newReelUrl').value = '';
+          document.getElementById('newRuleTitle').value = '';
+          document.getElementById('newRuleKeyword').value = '';
+          document.getElementById('newRuleLink').value = '';
+          document.getElementById('newRuleMediaId').value = '';
+          showToast(`Automation "${ctaKeyword}" active!`);
+          await loadRules();
+          await refreshStats();
+        } else {
+          showToast(data.error || 'Failed to save rule');
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function checkDriveStatus() {
+      const res = await fetch('/api/drive/status');
+      if (!res.ok) return;
+      const data = await res.json();
+      document.getElementById('driveRedirectDisplay').value = data.redirectUri || `${window.location.origin}/api/drive/callback`;
+      const label = data.connected ? 'Connected' : 'Not Connected';
+      document.getElementById('drawerDriveStatus').textContent = label;
+      const pd = document.getElementById('profDriveStatus');
+      if (pd) pd.textContent = label;
+      updateSetupRing();
+    }
+
+    function openDriveModal() {
+      checkDriveStatus();
+      document.getElementById('driveModal').classList.add('open');
+      syncOverlayScrollLock();
+    }
+    function closeDriveModal() {
+      document.getElementById('driveModal').classList.remove('open');
+      syncOverlayScrollLock();
+    }
+
+    async function saveDriveCredentialsOnly() {
+      const clientId = document.getElementById('inpDriveClientId').value.trim();
+      const clientSecret = document.getElementById('inpDriveClientSecret').value.trim();
+      const redirectUri = document.getElementById('driveRedirectDisplay').value.trim();
+      const res = await fetch('/api/drive/config', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ clientId, clientSecret, redirectUri })
+      });
+      const data = await res.json();
+      showToast(data.ok ? 'Drive keys saved!' : (data.error || 'Failed to save'));
+    }
+
+    async function connectGoogleDrive() {
+      const clientId = document.getElementById('inpDriveClientId').value.trim();
+      const clientSecret = document.getElementById('inpDriveClientSecret').value.trim();
+      if (clientId || clientSecret) await saveDriveCredentialsOnly();
+      const res = await fetch('/api/drive/auth-url');
+      const data = await res.json();
+      if (data.ok && data.url) window.location.href = data.url;
+      else showToast(data.error || 'Enter Google Client ID & Secret first');
+    }
+
+    async function toggleRule(id) {
+      const rule = allMappings.find(m => m.id === id);
+      if (!rule) return;
+      await fetch('/api/cta-mappings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...rule, ctaEnabled: rule.ctaEnabled === false })
+      });
+      showToast(rule.ctaEnabled === false ? `${rule.ctaKeyword} enabled` : `${rule.ctaKeyword} paused`);
+      await loadRules();
+      await refreshStats();
+    }
+
+    async function simulateWebhook() {
+      const btn = document.getElementById('btnSimulate');
+      const fromUsername = document.getElementById('simUser').value.trim() || 'codebytushu_fan';
+      const commentText = document.getElementById('simComment').value.trim();
+      const videoId = document.getElementById('simVideoSelect').value;
+      if (!commentText) return showToast('Enter comment text first');
+
+      btn.disabled = true;
+      btn.textContent = 'Simulating...';
+      try {
+        const res = await fetch('/api/automation/simulate-webhook', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fromUsername, commentText, videoId, forceDryRun: true })
+        });
+        const data = await res.json();
+        const first = data.results && data.results[0];
+        if (first && (first.dmStatus === 'dry_run' || first.dmStatus === 'sent')) {
+          showToast(`Matched "${first.keyword}" -> ${first.dmStatus.toUpperCase()}`);
+          switchBoard('live');
+        } else {
+          showToast(`Logged (${first ? first.reason : 'processed'})`);
+        }
+        await loadRules();
+        await refreshStats();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simulate Comment Webhook';
+      }
+    }
+
+    async function clearFeed() {
+      await fetch('/api/automation/clear-events', { method: 'POST' });
+      allEvents = [];
+      await refreshStats();
+      showToast('Live feed cleared');
+    }
+
+    async function retryEvent(id) {
+      const res = await fetch(`/api/automation/retry/${encodeURIComponent(id)}`, { method: 'POST' });
+      const data = await res.json();
+      showToast(data.ok ? 'Live DM sent!' : (data.error || 'Retry failed'));
+      await refreshStats();
+    }
+
+    async function testMetaConnection() {
+      const box = document.getElementById('connResult');
+      box.textContent = 'Testing Meta Graph API...';
+      const res = await fetch('/api/automation/test-connection', { method: 'POST' });
+      const data = await res.json();
+      if (data.ok && data.profile) {
+        box.innerHTML = `Connected to <strong>@${esc(data.profile.username)}</strong> · Followers: ${data.profile.followers_count ?? 'N/A'}`;
+      } else {
+        box.textContent = data.error || 'Meta credentials not configured yet.';
+      }
+    }
+
+    async function syncIgMedia() {
+      const box = document.getElementById('igMediaBox');
+      box.innerHTML = '<div style="font-size:12px;color:var(--muted);">Fetching IG Reels...</div>';
+      const res = await fetch('/api/automation/ig-media?limit=10');
+      const data = await res.json();
+      if (!data.ok) {
+        box.innerHTML = `<div style="font-size:12px;color:var(--muted);">${esc(data.error)}</div>`;
+        return;
+      }
+      const items = data.media || [];
+      if (!items.length) {
+        box.innerHTML = '<div style="font-size:12px;color:var(--muted);">No media found.</div>';
+        return;
+      }
+      box.innerHTML = items.map(item => `
+        <div style="background:var(--glass-subtle);padding:8px 10px;border-radius:10px;margin-bottom:6px;font-size:11px;display:flex;justify-content:space-between;gap:8px;align-items:center;border:1px solid var(--border);">
+          <div style="min-width:0;">
+            <strong>${esc(item.media_product_type || item.media_type)}</strong> · <span class="mono">${esc(item.id)}</span>
+            <div style="color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc((item.caption || '').slice(0, 60))}</div>
+          </div>
+          <button class="btn sm" onclick="navigator.clipboard.writeText('${esc(item.id)}'); showToast('Media ID copied!')">Copy</button>
+        </div>
+      `).join('');
+    }
+
+    function openSettingsModal() {
+      const email = document.getElementById('loggedUserLabel').textContent || 'codebytushu@gmail.com';
+      const el = document.getElementById('personalDashEmail');
+      if (el) el.textContent = `${email} · @codebytushu`;
+      document.getElementById('inpAccountId').value = currentConfig.instagramAccountIdMasked || '';
+      document.getElementById('inpAccessToken').value = '';
+      document.getElementById('inpAppSecret').value = '';
+      document.getElementById('inpAutoMode').value = currentConfig.mode === 'live' ? 'live' : 'dry_run';
+      document.getElementById('inpPublicReply').value = currentConfig.autoPublicReply === false ? 'false' : 'true';
+      document.getElementById('settingsModal').classList.add('open');
+      syncOverlayScrollLock();
+    }
+    function closeSettingsModal() {
+      document.getElementById('settingsModal').classList.remove('open');
+      syncOverlayScrollLock();
+    }
+
+    function openProfileModal() {
+      document.getElementById('profileEmailText').textContent = document.getElementById('loggedUserLabel').textContent || 'codebytushu@gmail.com';
+      document.getElementById('profileModeText').textContent = document.getElementById('drawerMetaStatus').textContent || 'Dry-Run';
+      document.getElementById('profileDriveText').textContent = document.getElementById('drawerDriveStatus').textContent || 'Not Connected';
+      document.getElementById('profileModal').classList.add('open');
+      syncOverlayScrollLock();
+    }
+    function closeProfileModal() {
+      document.getElementById('profileModal').classList.remove('open');
+      syncOverlayScrollLock();
+    }
+
+    async function saveMetaConfigForm() {
+      const payload = {
+        instagramAccountId: document.getElementById('inpAccountId').value.trim(),
+        accessToken: document.getElementById('inpAccessToken').value.trim(),
+        verifyToken: document.getElementById('inpVerifyToken').value.trim(),
+        appSecret: document.getElementById('inpAppSecret').value.trim(),
+        automationMode: document.getElementById('inpAutoMode').value,
+        autoPublicReply: document.getElementById('inpPublicReply').value === 'true'
+      };
+      const res = await fetch('/api/automation/config', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data.ok) {
+        updateConfigUI(data.config);
+        closeSettingsModal();
+        showToast('Settings saved!');
+      } else {
+        showToast(data.error || 'Failed to save');
+      }
+    }
+
+    function openRuleModal(id) {
+      const rule = allMappings.find(m => m.id === id);
+      if (!rule) return;
+      document.getElementById('editRuleId').value = rule.id;
+      document.getElementById('editRuleTitle').value = rule.videoTitle || '';
+      document.getElementById('editRuleKeyword').value = rule.ctaKeyword || '';
+      document.getElementById('editRuleMediaId').value = rule.mediaId || '';
+      document.getElementById('editRuleReelUrl').value = rule.reelUrl || '';
+      document.getElementById('editRuleLink').value = rule.resourceLink || '';
+      document.getElementById('editRuleInfo').value = rule.resourceInfo || '';
+      document.getElementById('ruleModal').classList.add('open');
+      syncOverlayScrollLock();
+    }
+    function closeRuleModal() {
+      document.getElementById('ruleModal').classList.remove('open');
+      syncOverlayScrollLock();
+    }
+
+    // Tap backdrop outside modal to close
+    document.querySelectorAll('.modal-backdrop').forEach(el => {
+      el.addEventListener('click', (e) => {
+        if (e.target === el) {
+          el.classList.remove('open');
+          syncOverlayScrollLock();
+        }
+      });
+    });
+
+    async function saveRuleEdit() {
+      const id = document.getElementById('editRuleId').value;
+      const existing = allMappings.find(m => m.id === id) || {};
+      const updated = {
+        ...existing,
+        id,
+        videoTitle: document.getElementById('editRuleTitle').value.trim() || existing.videoTitle,
+        ctaKeyword: document.getElementById('editRuleKeyword').value.trim(),
+        mediaId: document.getElementById('editRuleMediaId').value.trim(),
+        reelUrl: document.getElementById('editRuleReelUrl').value.trim(),
+        resourceLink: document.getElementById('editRuleLink').value.trim(),
+        resourceInfo: document.getElementById('editRuleInfo').value.trim()
+      };
+      const res = await fetch('/api/cta-mappings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(updated)
+      });
+      const data = await res.json();
+      if (data.ok) {
+        closeRuleModal();
+        await loadRules();
+        await refreshStats();
+        showToast(`Rule "${updated.ctaKeyword}" updated!`);
+      } else {
+        showToast(data.error || 'Failed to update rule');
+      }
+    }
+
+    function copyWebhookUrl() {
+      navigator.clipboard.writeText(document.getElementById('webhookUrlText').textContent);
+      showToast('Webhook URL copied!');
+    }
+
+    checkAuthAndBoot();
+  </script>
+</body>
+</html>
